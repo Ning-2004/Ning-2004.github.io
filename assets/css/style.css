@@ -928,6 +928,35 @@ html:lang(zh-Hant) .entry-points li::before {
 
 /* ---- Life & photography ------------------------------------------------- */
 
+.pets {
+  margin: 28px 0 0;
+}
+
+.pets-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pets-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--chip);
+}
+
+.pets figcaption {
+  margin-top: 10px;
+  color: var(--ink-3);
+  font-size: 0.8rem;
+}
+
 .gallery-wrap {
   margin-top: clamp(56px, 7vw, 88px);
 }
@@ -1307,6 +1336,11 @@ html:lang(zh-Hant) .contact-title {
   .gallery {
     columns: 2;
     column-gap: 10px;
+  }
+
+  .pets-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
   .photo {

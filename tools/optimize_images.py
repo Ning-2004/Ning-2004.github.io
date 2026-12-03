@@ -8,6 +8,8 @@ Needs Pillow (pip install pillow). Originals are never changed.
 For every photo in images/photography/ it writes:
     images/photography/web/<name>-640.jpg    grid thumbnail
     images/photography/web/<name>-1800.jpg   large copy for the photo viewer
+For every pet photo listed in PET_CROPS (images/pets/) it writes a square
+    images/pets/web/<name>-600.jpg
 It also refreshes the Stockholm banner, the link-preview image and the
 portrait in images/web/. Location data (EXIF/GPS) is dropped; the colour
 profile is kept so colours look right.
@@ -23,6 +25,15 @@ GALLERY_OUT = os.path.join(PHOTOS, "web")
 MISC_OUT = os.path.join(ROOT, "images", "web")
 BANNER_SOURCE = "IMG_3308.jpeg"
 EXTENSIONS = (".jpg", ".jpeg", ".png")
+PETS = os.path.join(ROOT, "images", "pets")
+PETS_OUT = os.path.join(PETS, "web")
+# Square crop of each pet photo: (left, top, side) in source pixels.
+PET_CROPS = {
+    "dog-lake.jpg": (250, 120, 960),
+    "cat-chair.jpg": (0, 0, 1500),
+    "dog-path.jpg": (656, 0, 844),
+    "cat-laptop.jpg": (0, 0, 1500),
+}
 
 
 def load(path):
@@ -68,6 +79,17 @@ def main():
         save(thumb, icc, thumb_path, 74)
         save(fit_box(image, 1800), icc, full_path, 80)
         print(f"{stem}: w: {thumb.width}, h: {thumb.height}")
+
+    os.makedirs(PETS_OUT, exist_ok=True)
+    for name, (left, top, side) in PET_CROPS.items():
+        source = os.path.join(PETS, name)
+        out_path = os.path.join(PETS_OUT, os.path.splitext(name)[0] + "-600.jpg")
+        if not os.path.exists(source) or (not force and os.path.exists(out_path)):
+            continue
+        image, icc = load(source)
+        square = image.crop((left, top, left + side, top + side)).resize((600, 600), Image.LANCZOS)
+        save(square, icc, out_path, 80)
+        print(f"{name}: 600 x 600")
 
     banner = os.path.join(PHOTOS, BANNER_SOURCE)
     if os.path.exists(banner):

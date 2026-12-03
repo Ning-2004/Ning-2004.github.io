@@ -110,10 +110,10 @@
           <span class="hero-alt-name" lang="zh-Hant" data-i18n="hero_alt_name" data-i18n-attr="lang:hero_alt_lang">王煜寧</span>
         </h1>
         <p class="hero-lead" data-i18n="hero_lead">I study machine learning at KTH and build ML systems end to end — from the data to an interface people can use.</p>
-        <p class="hero-body" data-i18n="hero_body">Before KTH, I graduated from HKUST with a first-class B.Eng. in Computer Science. My work so far spans speech, NLP and LLM applications: a compressed Cantonese–English transcription model deployed at the Hong Kong Observatory, a bilingual topic-modelling tool for researchers, and an LLM stock-analysis system for my final-year project, built in a team of three.</p>
-        <p class="hero-status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="hero_status">Open to part-time work with flexible hours during term, and to full-time, on-site work in summer 2027 (June–August).</span></p>
+        <p class="hero-body" data-i18n="hero_body">Before KTH, I graduated from HKUST with a first-class B.Eng. in Computer Science. My work so far spans speech, NLP and LLM applications: a Cantonese–English transcription pipeline with a compressed LLM for post-correction, deployed at the Hong Kong Observatory; a bilingual topic-modelling tool for researchers, built with one other developer; and an LLM stock-analysis system for my final-year project, built in a team of three. Next, I want to go deeper into efficient LLMs and AI systems, which is why I'm taking infrastructure courses in spring 2027.</p>
+        <p class="hero-status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="hero_status">Authorized to work in Sweden. Open to part-time work with flexible hours during term, and to full-time, on-site work in Stockholm in summer 2027 (June–August).</span></p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="mailto:wyning2004@gmail.com" data-i18n="cta_email">Email me</a>
+          <a class="btn btn-primary" href="mailto:yuningw.eu@gmail.com" data-i18n="cta_email">Email me</a>
           <a class="btn" href="https://linkedin.com/in/yuning-wang-10888a321/" target="_blank" rel="noopener">LinkedIn <span class="ext" aria-hidden="true">↗</span></a>
           <a class="btn" href="assets/cv_wang_yuning.pdf" target="_blank" rel="noopener"><span data-i18n="cta_cv">CV (PDF)</span> <span class="ext" aria-hidden="true">↗</span></a>
         </div>
@@ -174,8 +174,7 @@
               <p class="entry-role" data-i18n="edu_kth_role">M.Sc. in Machine Learning · expected June 2028</p>
               <ul class="entry-points">
                 <li data-i18n="edu_kth_p1">Funded by a KTH Scholarship: a full tuition fee waiver for 2026–2028.</li>
-                <li data-i18n="edu_kth_p2">Autumn 2026: Foundations of Machine Learning (DD1420), Artificial Intelligence (DD2380) and Machine Learning, Advanced Course (DD2434).</li>
-                <li data-i18n="edu_kth_p3">Hands-on so far: backpropagation and MNIST classification in NumPy, and my own minimax agent with alpha-beta pruning that has to move within 75 ms.</li>
+                <li data-i18n="edu_kth_p2">In spring 2027 I'm adding infrastructure courses, chosen out of my interest in efficient LLMs and AI systems.</li>
               </ul>
             </div>
           </article>
@@ -234,7 +233,7 @@
           <li><span data-i18n="award_library">HKUST Library Outstanding Student Helper Award</span><span class="award-year">2024</span></li>
           <li><span data-i18n="award_admission">University Admission Scholarship — full tuition and living allowance</span><span class="award-year">2022–2026</span></li>
           <li><span data-i18n="award_fung">Mr. Andrew Shiu-Keung Fung Scholarship</span><span class="award-year">2022–2026</span></li>
-          <li><span data-i18n="award_deans">Dean's List, School of Engineering, HKUST</span><span class="award-year"></span></li>
+          <li><span data-i18n="award_deans">Dean's List, School of Engineering, HKUST</span><span class="award-year">2022–2024</span></li>
         </ul>
       </div>
     </div>
@@ -261,13 +260,15 @@
               <p class="entry-role" data-i18n="exp_hko_role">Summer placement · Information Technology Management Division</p>
               <p class="scope" data-i18n="scope_solo8">Solo project · 8 weeks</p>
               <ul class="entry-points">
-                <li data-i18n="exp_hko_p1">Built automatic transcription for weather TV broadcasts in Cantonese and English, and owned the whole pipeline: data curation, a compressed transcription model, a FastAPI backend and a React interface.</li>
-                <li data-i18n="exp_hko_p2">Reduced model size by over 90% through knowledge distillation and 4-bit quantization, while preserving bilingual transcription quality.</li>
-                <li data-i18n="exp_hko_p3">Deployed inside a secure internal government environment, where it received positive feedback on usability and interface design.</li>
+                <li data-i18n="exp_hko_p1">Owned an R&amp;D project to automate transcription of weather TV broadcasts in Cantonese and English, using Whisper speech recognition followed by LLM post-correction. Curated the data by slicing broadcasts and cleaning transcripts.</li>
+                <li data-i18n="exp_hko_p2">Distilled a DeepSeek-V3 (671B) teacher into a Qwen3-8B correction model (over 98% fewer total parameters) and applied 4-bit quantization, preserving bilingual transcription quality as measured by word error rate (WER) and internal review by colleagues.</li>
+                <li data-i18n="exp_hko_p3">Containerized the full-stack application (Docker, FastAPI, React) and deployed it inside a secure internal government environment, where it received positive feedback on usability and interface design.</li>
               </ul>
               <ul class="chips">
                 <li class="chip" data-i18n="tag_asr">Speech recognition</li>
                 <li class="chip" data-i18n="tag_compress">Model compression</li>
+                <li class="chip">Whisper</li>
+                <li class="chip">Docker</li>
                 <li class="chip">FastAPI</li>
                 <li class="chip">React</li>
               </ul>
@@ -281,10 +282,11 @@
             </div>
             <div class="entry-main">
               <h3 class="entry-title"><span data-i18n="exp_lib_name">HKUST Library · Data Services</span></h3>
-              <p class="entry-role" data-i18n="exp_lib_role">Developer · DS Colab project P003</p>
+              <p class="entry-role" data-i18n="exp_lib_role">Developer · DS CoLab project P003</p>
+              <p class="scope" data-i18n="scope_lib">One of two developers · my part: the Chinese side</p>
               <ul class="entry-points">
-                <li data-i18n="exp_lib_p1">Built a bilingual (English/Chinese) topic-modelling app with Streamlit and BERTopic that gives non-technical researchers no-code semantic analysis.</li>
-                <li data-i18n="exp_lib_p2">Wrote custom Chinese text segmentation to fix tokenization failures on non-English corpora, and interactive visualizations that make the model's output interpretable for non-technical researchers.</li>
+                <li data-i18n="exp_lib_p1">Evaluated topic-modelling algorithms and tools, then built the Chinese side of a bilingual (English/Chinese) topic-modelling web app with Streamlit and BERTopic that gives non-technical researchers no-code semantic analysis.</li>
+                <li data-i18n="exp_lib_p2">Implemented custom Chinese text segmentation and stop-word management to fix tokenization failures, in an app that offers configurable training parameters, model upload and export, live inference and topic-over-time views.</li>
                 <li data-i18n="exp_lib_p3">The work was presented at the Global Digital Humanities Symposium 2025, with me as second author, and I received the HKUST Library Outstanding Student Helper Award (2024).</li>
               </ul>
               <ul class="chips">
@@ -294,7 +296,8 @@
                 <li class="chip">Streamlit</li>
               </ul>
               <p class="entry-links">
-                <a href="https://library.hkust.edu.hk/ds/project/p003/" target="_blank" rel="noopener"><span data-i18n="link_project_page">Project page</span> <span class="ext" aria-hidden="true">↗</span></a>
+                <a href="https://github.com/hkust-lib-ds/P003-PUBLIC_English-and-Chinese-Topic-Modeling-Tool" target="_blank" rel="noopener"><span data-i18n="link_github">Code on GitHub</span> <span class="ext" aria-hidden="true">↗</span></a>
+                <a href="https://library.hkust.edu.hk/ds-colab/p003/wang-yuning-yolanda" target="_blank" rel="noopener"><span data-i18n="link_profile">Project profile</span> <span class="ext" aria-hidden="true">↗</span></a>
               </p>
             </div>
           </article>
@@ -373,7 +376,7 @@
               <p class="entry-role" data-i18n="proj_jobs_role">Personal project · designed and built with Claude Code</p>
               <p class="scope" data-i18n="scope_solo">Solo</p>
               <ul class="entry-points">
-                <li data-i18n="proj_jobs_p1">A Python system that fetches Stockholm job ads twice a day, filters and scores them, prepares tailored CV drafts and tracks my applications. It never submits anything.</li>
+                <li data-i18n="proj_jobs_p1">A Python system that fetches Stockholm job ads twice a day from JobTech (Platsbanken) and four applicant-tracking-system feeds, then filters and scores them, prepares tailored CV drafts and tracks my applications. It never submits anything.</li>
                 <li data-i18n="proj_jobs_p2">Cheap rules run first — expired ads, location, Swedish required, clearance, seniority, duplicates — so no LLM tokens are spent on clear misses. Claude Haiku then triages the rest, and Claude Sonnet scores the top 15 into structured JSON.</li>
                 <li data-i18n="proj_jobs_p3">Built with safety and honesty in mind: ads are treated as untrusted input with tools disabled, token cost is logged on every run, and every CV claim must trace back to an evidence bank before I sign off on the diff.</li>
                 <li data-i18n="proj_jobs_p4">So far (17 Sep – 3 Dec 2026): 9,499 postings ingested, 240 through the rules, 142 scored by an LLM — 418 LLM calls for about USD 8.27 in total.</li>
@@ -381,7 +384,8 @@
               <ul class="chips">
                 <li class="chip">Python</li>
                 <li class="chip">SQLite</li>
-                <li class="chip">Claude API</li>
+                <li class="chip">Claude Code CLI</li>
+                <li class="chip">YAML</li>
                 <li class="chip">pytest</li>
                 <li class="chip">launchd</li>
               </ul>
@@ -474,31 +478,7 @@
       </header>
 
       <div class="section-body">
-        <p class="section-intro" data-i18n="research_intro">I'm interested in using ML to make cities more efficient and sustainable, in how pets, nature and people relate in the age of AI, in ML for healthcare — and in understanding LLMs more deeply.</p>
-        <div class="entry-list">
-          <article class="entry">
-            <div class="entry-meta">
-              <span class="entry-date" data-i18n="res_urop_date">Jun 2024 – Apr 2025</span>
-              <span class="entry-place" data-i18n="place_hongkong">Hong Kong</span>
-            </div>
-            <div class="entry-main">
-              <h3 class="entry-title" data-i18n="res_urop_name">Speech-to-OverpassQL</h3>
-              <p class="entry-role" data-i18n="res_urop_role">UROP research assistant, HKUST · supervised by Prof. Raymond Chi-Wing Wong</p>
-              <ul class="entry-points">
-                <li data-i18n="res_urop_p1">Goal: turn spoken questions into OverpassQL queries for OpenStreetMap.</li>
-                <li data-i18n="res_urop_p2">Built a dataset of 8,351 speech–query pairs (about 11.8 hours of audio) by synthesising speech with Edge TTS from an existing text-to-OverpassQL corpus, split into train, dev and test sets.</li>
-                <li data-i18n="res_urop_p3">Ran preliminary experiments with a Whisper ASR + LLM pipeline, and reviewed end-to-end speech-to-query architectures.</li>
-                <li data-i18n="res_urop_p4">After a literature review across NLP and speech recognition, assessed whether direct speech-to-OverpassQL translation is feasible, and documented it in a progress report.</li>
-              </ul>
-              <ul class="chips">
-                <li class="chip" data-i18n="tag_speech">Speech</li>
-                <li class="chip">Whisper</li>
-                <li class="chip">Edge TTS</li>
-                <li class="chip">OpenStreetMap</li>
-              </ul>
-            </div>
-          </article>
-        </div>
+        <p class="section-intro" data-i18n="research_intro">Right now I'm especially interested in efficient LLMs and AI systems: making models smaller and faster without losing quality, and the infrastructure they run on. I'm also curious about using ML to make cities more efficient and sustainable, how pets, nature and people relate in the age of AI, and ML for healthcare.</p>
 
         <h3 class="sub-head" data-i18n="pubs_title">Publications and presentations</h3>
         <figure class="publication">
@@ -521,15 +501,15 @@
         <dl class="rows">
           <div class="row">
             <dt data-i18n="skill_prog_label">Programming</dt>
-            <dd data-i18n="skill_prog">Python (main language) · JavaScript · HTML/CSS · TypeScript (learning)</dd>
+            <dd data-i18n="skill_prog">Python (main language) · JavaScript · HTML/CSS · C/C++ and Java (coursework) · TypeScript (learning)</dd>
           </div>
           <div class="row">
-            <dt data-i18n="skill_ml_label">Machine learning</dt>
-            <dd data-i18n="skill_ml">PyTorch · NumPy · Whisper · BERTopic · LoRA · knowledge distillation · 4-bit quantization · pseudo-labelling · LLM integration with JSON-schema validation</dd>
+            <dt data-i18n="skill_ml_label">Machine learning and data</dt>
+            <dd data-i18n="skill_ml">PyTorch · Hugging Face · NumPy · Pandas · Whisper · BERTopic · LoRA · model compression (LLM distillation, 4-bit quantization) · pseudo-labelling · LLM integration with JSON-schema validation</dd>
           </div>
           <div class="row">
             <dt data-i18n="skill_eng_label">Engineering</dt>
-            <dd>FastAPI · React · Streamlit · Backtrader · Git · LaTeX · Claude Code</dd>
+            <dd>Docker · FastAPI · React · Streamlit · Backtrader · SQLite · pytest · Git · Linux · LaTeX · Claude Code</dd>
           </div>
           <div class="row">
             <dt data-i18n="skill_math_label">Mathematics</dt>
@@ -574,7 +554,16 @@
       </header>
 
       <div class="section-body">
-        <p class="section-intro" data-i18n="life_intro">Outside study and work I spend time on calligraphy and drawing, graphic design and video editing, and I like hiking and swimming. Day to day: coffee and exploring Stockholm. I also have a dog and a cat.</p>
+        <p class="section-intro" data-i18n="life_intro">Outside study and work, I enjoy calligraphy and drawing, graphic design and video editing — and getting outdoors to hike or swim. Day to day, I love a good coffee and exploring Stockholm. I also have a dog and a cat; you can meet them below.</p>
+        <figure class="pets">
+          <ul class="pets-grid">
+            <li><img src="images/pets/web/dog-lake-600.jpg" width="600" height="600" loading="lazy" decoding="async" alt="My dog on a stony lakeshore, with snow-capped mountains behind" data-i18n-attr="alt:pet_dog_lake"></li>
+            <li><img src="images/pets/web/cat-chair-600.jpg" width="600" height="600" loading="lazy" decoding="async" alt="My tabby cat resting on a wooden chair" data-i18n-attr="alt:pet_cat_chair"></li>
+            <li><img src="images/pets/web/dog-path-600.jpg" width="600" height="600" loading="lazy" decoding="async" alt="My dog on a red path under blossoming trees" data-i18n-attr="alt:pet_dog_path"></li>
+            <li><img src="images/pets/web/cat-laptop-600.jpg" width="600" height="600" loading="lazy" decoding="async" alt="My cat with its paws on my laptop keyboard" data-i18n-attr="alt:pet_cat_laptop"></li>
+          </ul>
+          <figcaption data-i18n="pets_caption">My dog and my cat</figcaption>
+        </figure>
         <dl class="rows rows--compact">
           <div class="row">
             <dt data-i18n="life_travel_label">Places so far</dt>
@@ -606,7 +595,7 @@
         <dl class="contact-list">
           <div class="contact-item">
             <dt data-i18n="contact_email_label">Email</dt>
-            <dd><a href="mailto:wyning2004@gmail.com">wyning2004@gmail.com</a></dd>
+            <dd><a href="mailto:yuningw.eu@gmail.com">yuningw.eu@gmail.com</a></dd>
           </div>
           <div class="contact-item">
             <dt>LinkedIn</dt>
@@ -614,7 +603,7 @@
           </div>
           <div class="contact-item">
             <dt data-i18n="contact_phone_label">Phone</dt>
-            <dd><a href="tel:+85284902968">+852 8490 2968</a></dd>
+            <dd data-i18n="contact_phone"><a href="tel:+46760708820">+46 76 070 88 20</a><br><a href="tel:+85284902968">+852 8490 2968</a></dd>
           </div>
           <div class="contact-item">
             <dt data-i18n="contact_cv_label">CV</dt>
