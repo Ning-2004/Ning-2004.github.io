@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .sun { fill: #a03a2c; }
+    .ink { stroke: #1e2226; }
+    @media (prefers-color-scheme: dark) {
+      .sun { fill: #e39a86; }
+      .ink { stroke: #ece8e1; }
+    }
+  </style>
+  <path class="sun" d="M8.5 17.5a7.5 7.5 0 0 1 15 0z"/>
+  <path class="ink" d="M4 17.5h24M8 21.5h16M12 25.5h8" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

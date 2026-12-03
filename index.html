@@ -1,1597 +1,656 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yuning Wang — Machine learning student in Stockholm</title>
+  <meta name="description" content="Yuning Wang is an M.Sc. student in Machine Learning at KTH in Stockholm, with a first-class B.Eng. in Computer Science from HKUST. Works on speech, NLP and LLM systems.">
+  <meta name="author" content="Yuning Wang">
   <meta name="color-scheme" content="light dark">
-  <title>Yuning Wang | Computer Science and AI</title>
+  <meta name="theme-color" content="#f5f2ec">
+
+  <link rel="alternate" hreflang="en" href="https://ning-2004.github.io/">
+  <link rel="alternate" hreflang="sv" href="https://ning-2004.github.io/?lang=sv">
+  <link rel="alternate" hreflang="zh-Hant" href="https://ning-2004.github.io/?lang=zh-Hant">
+  <link rel="alternate" hreflang="x-default" href="https://ning-2004.github.io/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Yuning Wang">
+  <meta property="og:description" content="M.Sc. student in Machine Learning at KTH, Stockholm. Works on speech, NLP and LLM systems.">
+  <meta property="og:url" content="https://ning-2004.github.io/">
+  <meta property="og:image" content="https://ning-2004.github.io/images/web/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Stockholm's skyline across the water in evening light">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="zh_HK">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/web/apple-touch-icon.png">
+
+  <script>
+    /* Pick theme and language before the first paint, so nothing flashes. */
+    (function () {
+      var root = document.documentElement;
+      try {
+        var theme = localStorage.getItem('preferred-theme');
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        root.setAttribute('data-theme', theme);
+        var param = new URLSearchParams(window.location.search).get('lang');
+        var lang = ['en', 'sv', 'zh-Hant'].indexOf(param) > -1 ? param : localStorage.getItem('preferred-language');
+        if (lang === 'sv' || lang === 'zh-Hant') {
+          root.lang = lang;
+          root.classList.add('i18n-pending');
+        }
+      } catch (e) { /* storage blocked: defaults apply */ }
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: light;
-      --topbar-height: 64px;
-      --font-sans: 'Manrope', sans-serif;
-      --font-serif: 'Source Serif 4', serif;
-      --space-1: 0.25rem;
-      --space-2: 0.5rem;
-      --space-3: 0.75rem;
-      --space-4: 1rem;
-      --space-5: 1.5rem;
-      --space-6: 2rem;
-      --space-7: 3rem;
-      --space-8: 4rem;
-      --radius-sm: 14px;
-      --radius-md: 20px;
-      --radius-lg: 28px;
-      --radius-pill: 999px;
-      --bg: #f3f0ea;
-      --bg-elevated: rgba(255, 252, 247, 0.92);
-      --bg-soft: #ebe6de;
-      --panel: rgba(255, 252, 247, 0.84);
-      --panel-strong: rgba(255, 250, 245, 0.96);
-      --line: rgba(57, 73, 86, 0.16);
-      --line-strong: rgba(57, 73, 86, 0.26);
-      --text: #17212b;
-      --text-strong: #101820;
-      --muted: #566574;
-      --accent: #355c7d;
-      --accent-strong: #27455f;
-      --accent-soft: rgba(53, 92, 125, 0.12);
-      --shadow-sm: 0 10px 30px rgba(23, 33, 43, 0.06);
-      --shadow-md: 0 24px 60px rgba(23, 33, 43, 0.08);
-      --focus-ring: 0 0 0 3px rgba(53, 92, 125, 0.22);
-      --transition-fast: 180ms ease;
-      --transition-base: 260ms ease;
-    }
-
-    :root[data-theme="dark"] {
-      color-scheme: dark;
-      --bg: #141b20;
-      --bg-elevated: rgba(28, 36, 42, 0.9);
-      --bg-soft: #1b242b;
-      --panel: rgba(24, 32, 38, 0.84);
-      --panel-strong: rgba(22, 29, 35, 0.96);
-      --line: rgba(203, 214, 222, 0.12);
-      --line-strong: rgba(203, 214, 222, 0.2);
-      --text: #edf1f3;
-      --text-strong: #f7f9fa;
-      --muted: #b1bcc4;
-      --accent: #9eb7c7;
-      --accent-strong: #c7d4dc;
-      --accent-soft: rgba(158, 183, 199, 0.14);
-      --shadow-sm: 0 12px 30px rgba(0, 0, 0, 0.22);
-      --shadow-md: 0 28px 70px rgba(0, 0, 0, 0.28);
-      --focus-ring: 0 0 0 3px rgba(158, 183, 199, 0.24);
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      overflow-x: hidden;
-      font-family: var(--font-sans);
-      line-height: 1.65;
-      color: var(--text);
-      background:
-        radial-gradient(circle at top left, rgba(53, 92, 125, 0.08), transparent 26%),
-        linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 85%, var(--bg-soft)) 100%);
-      transition: background-color var(--transition-base), color var(--transition-base);
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    a {
-      color: var(--accent-strong);
-      text-decoration-thickness: 0.08em;
-      text-underline-offset: 0.18em;
-      transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
-    }
-
-    a:hover {
-      color: var(--text-strong);
-      text-decoration-color: currentColor;
-    }
-
-    button,
-    a {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    button:focus-visible,
-    a:focus-visible {
-      outline: none;
-      box-shadow: var(--focus-ring);
-    }
-
-    .site-shell {
-      position: relative;
-      isolation: isolate;
-    }
-
-    .site-shell::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at top right, rgba(53, 92, 125, 0.1), transparent 24%),
-        radial-gradient(circle at left 20%, rgba(53, 92, 125, 0.06), transparent 18%);
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      border-bottom: 1px solid var(--line);
-      background: color-mix(in srgb, var(--panel-strong) 92%, var(--bg));
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 6px 24px rgba(23, 33, 43, 0.06);
-    }
-
-    .topbar-inner {
-      width: min(1320px, calc(100% - 32px));
-      margin: 0 auto;
-      min-height: var(--topbar-height);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-5);
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: var(--space-3);
-      min-width: 0;
-      flex: 1;
-    }
-
-    .site-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-3);
-      min-width: 0;
-      color: var(--text-strong);
-      text-decoration: none;
-    }
-
-    .site-mark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 2.25rem;
-      height: 2.25rem;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      color: var(--accent-strong);
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-    }
-
-    .site-brand-name {
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text-strong);
-    }
-
-    .main-container {
-      width: min(1320px, calc(100% - 32px));
-      margin: var(--space-4) auto var(--space-7);
-      display: grid;
-      grid-template-columns: minmax(280px, 332px) minmax(0, 1fr);
-      gap: var(--space-5);
-      align-items: start;
-    }
-
-    .sidebar,
-    .content-area {
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow-md);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      transition: background-color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
-    }
-
-    .sidebar {
-      position: sticky;
-      top: calc(var(--topbar-height) + var(--space-4));
-      align-self: start;
-      max-height: calc(100vh - var(--topbar-height) - (var(--space-4) * 2));
-      overflow-y: auto;
-      padding: var(--space-6);
-      border-radius: var(--radius-lg);
-      background: linear-gradient(180deg, var(--panel-strong), var(--panel));
-    }
-
-    .portrait {
-      width: clamp(120px, 34vw, 168px);
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      border: 1px solid var(--line);
-      border-radius: calc(var(--radius-md) + 2px);
-      box-shadow: var(--shadow-sm);
-      margin-bottom: var(--space-5);
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .sidebar h1,
-    .tab-pane h2 {
-      margin: 0;
-      font-family: var(--font-serif);
-    }
-
-    .sidebar h1 {
-      font-size: clamp(2.25rem, 4vw, 3rem);
-      line-height: 0.95;
-      letter-spacing: -0.03em;
-    }
-
-    .hero-kicker {
-      display: inline-flex;
-      margin-bottom: var(--space-3);
-      padding: 0.35rem 0.75rem;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-pill);
-      background: var(--accent-soft);
-      color: var(--accent-strong);
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .positioning {
-      margin: var(--space-3) 0 var(--space-4);
-      max-width: 24ch;
-      font-size: 1.02rem;
-      font-weight: 700;
-      line-height: 1.5;
-      color: var(--text-strong);
-    }
-
-    .sidebar p {
-      margin: 0;
-      font-size: 0.97rem;
-      color: var(--muted);
-    }
-
-    .contact-links,
-    .plain-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .contact-links {
-      margin-top: var(--space-5);
-      display: grid;
-      gap: var(--space-2);
-    }
-
-    .contact-links li {
-      font-size: 0.94rem;
-      color: var(--text);
-    }
-
-    .contact-links a {
-      color: inherit;
-    }
-
-    .toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-4);
-      margin-top: var(--space-5);
-      padding-top: var(--space-5);
-      border-top: 1px solid var(--line);
-    }
-
-    .sidebar-actions {
-      display: flex;
-      gap: var(--space-4);
-      flex-wrap: wrap;
-    }
-
-    .icon-item {
-      display: grid;
-      justify-items: center;
-      gap: var(--space-2);
-    }
-
-    .icon-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      background: var(--bg-elevated);
-      color: var(--accent-strong);
-      text-decoration: none;
-      transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
-    }
-
-    .icon-link:hover,
-    .icon-link:focus-visible {
-      transform: translateY(-2px);
-      border-color: var(--line-strong);
-      background: color-mix(in srgb, var(--bg-elevated) 78%, var(--accent-soft));
-    }
-
-    .icon-link svg {
-      width: 20px;
-      height: 20px;
-      fill: currentColor;
-    }
-
-    .icon-label {
-      font-size: 0.76rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .theme-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-2);
-      padding: 0.45rem 0.75rem;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-pill);
-      background: var(--bg-elevated);
-      color: var(--text);
-      cursor: pointer;
-      font: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast), color var(--transition-fast);
-    }
-
-    .theme-toggle:hover,
-    .theme-toggle:focus-visible {
-      transform: translateY(-1px);
-      border-color: var(--line-strong);
-      background: color-mix(in srgb, var(--bg-elevated) 80%, var(--accent-soft));
-    }
-
-    .theme-toggle-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 1.2rem;
-      height: 1.2rem;
-      font-size: 0.92rem;
-      color: var(--accent-strong);
-    }
-
-    .content-area {
-      overflow: hidden;
-      border-radius: calc(var(--radius-lg) + 2px);
-      background: linear-gradient(180deg, var(--panel-strong), var(--panel));
-    }
-
-    .tabs-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-2);
-      align-items: center;
-      justify-content: flex-end;
-    }
-
-    .lang-switcher {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.2rem;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-pill);
-      background: color-mix(in srgb, var(--panel-strong) 88%, var(--bg));
-      box-shadow: var(--shadow-sm);
-    }
-
-    .lang-btn {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      font: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      padding: 0.45rem 0.85rem;
-      border-radius: var(--radius-pill);
-      transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
-    }
-
-    .lang-btn:hover,
-    .lang-btn:focus-visible {
-      color: var(--text);
-      background: var(--accent-soft);
-    }
-
-    .lang-btn.active {
-      color: var(--accent-strong);
-      background: var(--accent-soft);
-    }
-
-    .tab-btn {
-      padding: 0.55rem 0.9rem;
-      border: 1px solid transparent;
-      border-radius: var(--radius-pill);
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      font: inherit;
-      font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
-    }
-
-    .tab-btn:hover,
-    .tab-btn:focus-visible {
-      color: var(--text);
-      background: var(--accent-soft);
-      border-color: var(--line);
-    }
-
-    .tab-btn.active {
-      color: var(--accent-strong);
-      background: var(--accent-soft);
-      border-color: var(--line-strong);
-    }
-
-    .tab-pane {
-      display: none;
-      padding: var(--space-6);
-      animation: fadeUp 0.35s ease;
-    }
-
-    .tab-pane.active {
-      display: block;
-    }
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .section-intro {
-      max-width: 760px;
-      margin-bottom: var(--space-6);
-    }
-
-    .section-intro h2 {
-      margin-bottom: var(--space-3);
-      font-size: clamp(1.8rem, 3vw, 2.35rem);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-    }
-
-    .section-intro p {
-      margin: 0;
-      max-width: 66ch;
-      color: var(--muted);
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: var(--space-3);
-      margin-bottom: var(--space-6);
-    }
-
-    .stat-card,
-    .entry,
-    .publication,
-    .curated-card {
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      background: color-mix(in srgb, var(--panel) 80%, transparent);
-      box-shadow: var(--shadow-sm);
-      transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
-    }
-
-    .stat-card {
-      padding: var(--space-4);
-    }
-
-    .stat-card small {
-      display: block;
-      margin-bottom: var(--space-2);
-      font-size: 0.73rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-strong);
-    }
-
-    .stat-card span {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--text-strong);
-    }
-
-    .entry {
-      padding: var(--space-5);
-      margin-bottom: var(--space-4);
-    }
-
-    .entry:hover,
-    .entry:focus-within,
-    .publication:hover,
-    .publication:focus-within,
-    .curated-card:hover,
-    .curated-card:focus-within {
-      transform: translateY(-2px);
-      border-color: var(--line-strong);
-      box-shadow: var(--shadow-md);
-    }
-
-    .entry-body {
-      min-width: 0;
-    }
-
-    .entry-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: var(--space-4);
-      margin-bottom: var(--space-2);
-    }
-
-    .entry h3 {
-      margin: 0;
-      font-size: 1.12rem;
-      line-height: 1.35;
-      color: var(--text-strong);
-    }
-
-    .entry .sub {
-      display: block;
-      margin-bottom: var(--space-3);
-      font-size: 0.92rem;
-      font-weight: 700;
-      line-height: 1.5;
-      color: var(--accent-strong);
-    }
-
-    .entry .date {
-      padding-top: 0.15rem;
-      white-space: nowrap;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .entry p,
-    .entry li {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .entry ul,
-    .plain-list {
-      margin: 0;
-      padding-left: 1.2rem;
-      line-height: 1.75;
-      color: var(--muted);
-    }
-
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-2);
-      margin-top: var(--space-4);
-    }
-
-    .tag {
-      padding: 0.42rem 0.72rem;
-      border-radius: var(--radius-pill);
-      background: var(--accent-soft);
-      color: var(--accent-strong);
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .publication {
-      padding: var(--space-5);
-    }
-
-    .publication p {
-      margin: 0 0 var(--space-3);
-      line-height: 1.8;
-      color: var(--muted);
-    }
-
-    .publication p:last-child {
-      margin-bottom: 0;
-    }
-
-    .publication a {
-      word-break: break-word;
-    }
-
-    .subsection-divider {
-      display: flex;
-      align-items: center;
-      gap: var(--space-3);
-      margin: var(--space-6) 0 var(--space-4);
-    }
-
-    .subsection-divider:first-of-type {
-      margin-top: 0;
-    }
-
-    .subsection-divider h3 {
-      margin: 0;
-      white-space: nowrap;
-      font-size: 0.84rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-strong);
-    }
-
-    .subsection-divider::after {
-      content: "";
-      width: 100%;
-      height: 1px;
-      background: linear-gradient(90deg, var(--line-strong), transparent);
-    }
-
-    .curated-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-4);
-    }
-
-    .photo-gallery {
-      column-count: 3;
-      column-gap: var(--space-4);
-      text-align: center;
-    }
-
-    .photo-card {
-      position: relative;
-      display: inline-block;
-      width: 100%;
-      margin: 0 0 var(--space-4);
-      overflow: hidden;
-      break-inside: avoid;
-      -webkit-column-break-inside: avoid;
-      border: 1px solid var(--line);
-      border-radius: calc(var(--radius-md) + 2px);
-      background: color-mix(in srgb, var(--panel) 84%, transparent);
-      box-shadow: var(--shadow-sm);
-      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
-    }
-
-    .photo-card.is-portrait {
-      width: 86%;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .photo-card:hover,
-    .photo-card:focus-within {
-      transform: translateY(-2px);
-      border-color: var(--line-strong);
-      box-shadow: var(--shadow-md);
-    }
-
-    .photo-card img {
-      width: 100%;
-      height: auto;
-      display: block;
-      transition: transform var(--transition-base), filter var(--transition-base);
-    }
-
-    .photo-card:hover img,
-    .photo-card:focus-within img {
-      transform: scale(1.03);
-      filter: brightness(0.74);
-    }
-
-    .photo-overlay {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      align-content: end;
-      gap: var(--space-1);
-      padding: var(--space-4);
-      background: linear-gradient(180deg, rgba(10, 16, 22, 0.02), rgba(10, 16, 22, 0.74));
-      color: #f8fafc;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity var(--transition-fast), transform var(--transition-fast);
-      pointer-events: none;
-    }
-
-    .photo-card:hover .photo-overlay,
-    .photo-card:focus-within .photo-overlay {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .photo-year {
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(248, 250, 252, 0.78);
-    }
-
-    .photo-location {
-      font-size: 0.98rem;
-      font-weight: 700;
-      line-height: 1.35;
-    }
-
-    .curated-card {
-      padding: var(--space-5);
-    }
-
-    .curated-label {
-      display: inline-block;
-      margin-bottom: var(--space-3);
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-strong);
-    }
-
-    .curated-card h3 {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-2);
-      margin: 0 0 var(--space-2);
-      font-size: 1rem;
-      color: var(--text-strong);
-    }
-
-    .curated-arrow {
-      font-size: 0.95rem;
-      line-height: 1;
-      color: var(--accent);
-    }
-
-    .curated-card p {
-      margin: 0;
-      font-size: 0.92rem;
-      line-height: 1.65;
-      color: var(--muted);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-
-    @media (max-width: 1080px) {
-      .main-container {
-        grid-template-columns: 1fr;
-      }
-
-      .topbar-inner {
-        align-items: flex-start;
-        flex-direction: column;
-        justify-content: center;
-        padding: var(--space-3) 0;
-      }
-
-      .topbar-actions {
-        width: 100%;
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .toolbar {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .stats-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .curated-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .photo-gallery {
-        column-count: 2;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .topbar-inner {
-        width: min(100% - 24px, 100%);
-        gap: var(--space-3);
-      }
-
-      .main-container {
-        width: min(100% - 24px, 100%);
-        margin: var(--space-4) auto var(--space-6);
-      }
-
-      .sidebar,
-      .content-area {
-        border-radius: 24px;
-      }
-
-      .sidebar,
-      .tab-pane {
-        padding: var(--space-5);
-      }
-
-      .tabs-nav {
-        overflow-x: auto;
-        flex-wrap: nowrap;
-        scrollbar-width: none;
-        width: 100%;
-        justify-content: flex-start;
-      }
-
-      .lang-switcher {
-        align-self: flex-start;
-      }
-
-      .tabs-nav::-webkit-scrollbar {
-        display: none;
-      }
-
-      .portrait {
-        width: 108px;
-      }
-
-      .stats-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .photo-gallery {
-        column-count: 1;
-      }
-
-      .entry-header {
-        flex-direction: column;
-        gap: var(--space-2);
-      }
-
-      .entry .date {
-        white-space: normal;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,300..700;1,400&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
 </head>
 <body>
-<div class="site-shell">
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="site-brand">
-        <span class="site-brand-name">Yuning Wang</span>
-      </a>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
-      <div class="topbar-actions">
-        <nav class="tabs-nav" role="tablist" aria-label="Profile sections">
-          <button class="tab-btn active" type="button" role="tab" id="tab-education" aria-selected="true" aria-controls="education" onclick="showTab('education', this)" data-i18n="tab_education">Education</button>
-          <button class="tab-btn" type="button" role="tab" id="tab-experience" aria-selected="false" aria-controls="experience" onclick="showTab('experience', this)" data-i18n="tab_experience">Experience</button>
-          <button class="tab-btn" type="button" role="tab" id="tab-projects" aria-selected="false" aria-controls="projects" onclick="showTab('projects', this)" data-i18n="tab_projects">Projects</button>
-          <button class="tab-btn" type="button" role="tab" id="tab-research" aria-selected="false" aria-controls="research" onclick="showTab('research', this)" data-i18n="tab_research">Research</button>
-          <button class="tab-btn" type="button" role="tab" id="tab-elsewhere" aria-selected="false" aria-controls="elsewhere" onclick="showTab('elsewhere', this)" data-i18n="tab_beyond">Beyond Work</button>
-        </nav>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Yuning Wang — back to top" data-i18n-attr="aria-label:brand_label">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path class="brand-sun" d="M8.5 17.5a7.5 7.5 0 0 1 15 0z"/>
+        <path d="M4 17.5h24M8 21.5h16M12 25.5h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">Yuning Wang</span>
+    </a>
 
-        <div class="lang-switcher" role="group" aria-label="Language switcher">
-          <button class="lang-btn active" type="button" id="lang-en" data-lang="en">English</button>
-          <button class="lang-btn" type="button" id="lang-zh-Hant" data-lang="zh-Hant">繁体中文</button>
+    <nav class="site-nav" id="site-nav" aria-label="Sections" data-i18n-attr="aria-label:nav_label">
+      <ul>
+        <li><a href="#education" data-i18n="nav_education">Education</a></li>
+        <li><a href="#experience" data-i18n="nav_experience">Experience</a></li>
+        <li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
+        <li><a href="#research" data-i18n="nav_research">Research</a></li>
+        <li><a href="#skills" data-i18n="nav_skills">Skills</a></li>
+        <li><a href="#life" data-i18n="nav_life">Life</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-tools">
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang_label">
+        <button type="button" class="lang-btn" data-lang="en" lang="en" title="English" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="sv" lang="sv" title="Svenska" aria-pressed="false">SV</button>
+        <button type="button" class="lang-btn" data-lang="zh-Hant" lang="zh-Hant" title="繁體中文" aria-pressed="false">中文</button>
+      </div>
+      <button type="button" class="icon-btn theme-btn" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.6A8 8 0 0 1 9.4 4a8 8 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="menu-line" aria-hidden="true"></span>
+        <span class="menu-line" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Intro ---------------------------------------------------------------->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span><span data-i18n="hero_eyebrow">Stockholm, Sweden</span></p>
+        <h1 class="hero-name" id="hero-title">
+          <span data-i18n="hero_name">Yuning Wang</span>
+          <span class="hero-alt-name" lang="zh-Hant" data-i18n="hero_alt_name" data-i18n-attr="lang:hero_alt_lang">王煜寧</span>
+        </h1>
+        <p class="hero-lead" data-i18n="hero_lead">I study machine learning at KTH and build ML systems end to end — from the data to an interface people can use.</p>
+        <p class="hero-body" data-i18n="hero_body">Before KTH, I graduated from HKUST with a first-class B.Eng. in Computer Science. My work so far spans speech, NLP and LLM applications: a compressed Cantonese–English transcription model deployed at the Hong Kong Observatory, a bilingual topic-modelling tool for researchers, and an LLM stock-analysis system for my final-year project, built in a team of three.</p>
+        <p class="hero-status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="hero_status">Open to part-time work with flexible hours during term, and to full-time, on-site work in summer 2027 (June–August).</span></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:wyning2004@gmail.com" data-i18n="cta_email">Email me</a>
+          <a class="btn" href="https://linkedin.com/in/yuning-wang-10888a321/" target="_blank" rel="noopener">LinkedIn <span class="ext" aria-hidden="true">↗</span></a>
+          <a class="btn" href="assets/cv_wang_yuning.pdf" target="_blank" rel="noopener"><span data-i18n="cta_cv">CV (PDF)</span> <span class="ext" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <figure class="hero-portrait">
+        <img src="images/web/portrait-720.jpg" width="720" height="960" alt="Portrait of Yuning Wang" data-i18n-attr="alt:portrait_alt" fetchpriority="high">
+      </figure>
+    </div>
+
+    <div class="container">
+      <dl class="facts">
+        <div>
+          <dt data-i18n="fact_now_label">Now</dt>
+          <dd data-i18n="fact_now">M.Sc. Machine Learning, KTH (2026–2028)</dd>
+        </div>
+        <div>
+          <dt data-i18n="fact_before_label">Before</dt>
+          <dd data-i18n="fact_before">B.Eng. Computer Science, HKUST — First Class Honours</dd>
+        </div>
+        <div>
+          <dt data-i18n="fact_focus_label">Focus</dt>
+          <dd data-i18n="fact_focus">Speech, NLP and LLM systems</dd>
+        </div>
+        <div>
+          <dt data-i18n="fact_lang_label">Languages</dt>
+          <dd data-i18n="fact_lang">Mandarin, Cantonese, English — and learning Swedish</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <figure class="banner">
+    <img src="images/web/stockholm-1200.jpg"
+         srcset="images/web/stockholm-1200.jpg 1200w, images/web/stockholm-2400.jpg 2400w"
+         sizes="100vw" width="2400" height="1350" decoding="async"
+         alt="Stockholm's skyline across the water in warm evening light" data-i18n-attr="alt:banner_alt">
+    <figcaption class="container" data-i18n="banner_caption">Stockholm, 2025 — where I now live and study.</figcaption>
+  </figure>
+
+  <!-- 01 Education --------------------------------------------------------->
+  <section class="section" id="education" aria-labelledby="education-title">
+    <div class="container section-grid">
+      <header class="section-head">
+        <span class="section-index" aria-hidden="true">01</span>
+        <h2 class="section-title" id="education-title" data-i18n="education_title">Education</h2>
+      </header>
+
+      <div class="section-body">
+        <div class="entry-list">
+          <article class="entry">
+            <div class="entry-meta">
+              <span class="entry-date" data-i18n="edu_kth_date">Aug 2026 – Jun 2028</span>
+              <span class="entry-place" data-i18n="place_stockholm">Stockholm</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="entry-title"><a href="https://www.kth.se/en" target="_blank" rel="noopener"><span data-i18n="edu_kth_name">KTH Royal Institute of Technology</span></a></h3>
+              <p class="entry-role" data-i18n="edu_kth_role">M.Sc. in Machine Learning · expected June 2028</p>
+              <ul class="entry-points">
+                <li data-i18n="edu_kth_p1">Funded by a KTH Scholarship: a full tuition fee waiver for 2026–2028.</li>
+                <li data-i18n="edu_kth_p2">Autumn 2026: Foundations of Machine Learning (DD1420), Artificial Intelligence (DD2380) and Machine Learning, Advanced Course (DD2434).</li>
+                <li data-i18n="edu_kth_p3">Hands-on so far: backpropagation and MNIST classification in NumPy, and my own minimax agent with alpha-beta pruning that has to move within 75 ms.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="entry">
+            <div class="entry-meta">
+              <span class="entry-date" data-i18n="edu_hkust_date">Sep 2022 – Jun 2026</span>
+              <span class="entry-place" data-i18n="place_hongkong">Hong Kong</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="entry-title"><a href="https://hkust.edu.hk/" target="_blank" rel="noopener"><span data-i18n="edu_hkust_name">The Hong Kong University of Science and Technology (HKUST)</span></a></h3>
+              <p class="entry-role" data-i18n="edu_hkust_role">B.Eng. in Computer Science, First Class Honours · Minor in Mathematics</p>
+              <ul class="entry-points">
+                <li data-i18n="edu_hkust_p1">CGA 4.003 / 4.3. Received the HKUST Academic Achievement Medal on graduating in 2026.</li>
+                <li data-i18n="edu_hkust_p2">Selected coursework: Artificial Intelligence, Design and Analysis of Algorithms, Probability and Statistics, Linear Algebra, Operating Systems, Data Visualization.</li>
+                <li data-i18n="edu_hkust_p3">Final-year project: RoboAnalyzer, graded A — <a href="#proj-robo">see Projects</a>.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="entry">
+            <div class="entry-meta">
+              <span class="entry-date" data-i18n="edu_exch_date">Jan – Jun 2025</span>
+              <span class="entry-place" data-i18n="place_stockholm">Stockholm</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="entry-title"><a href="https://www.kth.se/en" target="_blank" rel="noopener"><span data-i18n="edu_kth_name">KTH Royal Institute of Technology</span></a></h3>
+              <p class="entry-role" data-i18n="edu_exch_role">Exchange semester · School of Electrical Engineering and Computer Science</p>
+              <ul class="entry-points">
+                <li data-i18n="edu_exch_p1">Courses: Deep Learning in Data Science (DD2424), Information Visualization, Optimization, Software Engineering.</li>
+                <li data-i18n="edu_exch_p2">Supported by the Lee Hysan Foundation Exchange Scholarship.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="entry">
+            <div class="entry-meta">
+              <span class="entry-date" data-i18n="edu_usfq_date">Oct – Dec 2025</span>
+              <span class="entry-place" data-i18n="place_quito">Quito · online</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="entry-title"><a href="https://www.usfq.edu.ec/en" target="_blank" rel="noopener"><span data-i18n="edu_usfq_name">Universidad San Francisco de Quito (USFQ)</span></a></h3>
+              <p class="entry-role" data-i18n="edu_usfq_role">Virtual exchange</p>
+              <ul class="entry-points">
+                <li data-i18n="edu_usfq_p1">Drawing fundamentals through still-life and landscape practice.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="sub-head" data-i18n="awards_title">Scholarships and awards</h3>
+        <ul class="award-list">
+          <li><span data-i18n="award_kth">KTH Scholarship — full tuition fee waiver for the M.Sc.</span><span class="award-year">2026–2028</span></li>
+          <li><span data-i18n="award_medal">HKUST Academic Achievement Medal</span><span class="award-year">2026</span></li>
+          <li><span data-i18n="award_leehysan">Lee Hysan Foundation Exchange Scholarship</span><span class="award-year">2025</span></li>
+          <li><span data-i18n="award_library">HKUST Library Outstanding Student Helper Award</span><span class="award-year">2024</span></li>
+          <li><span data-i18n="award_admission">University Admission Scholarship — full tuition and living allowance</span><span class="award-year">2022–2026</span></li>
+          <li><span data-i18n="award_fung">Mr. Andrew Shiu-Keung Fung Scholarship</span><span class="award-year">2022–2026</span></li>
+          <li><span data-i18n="award_deans">Dean's List, School of Engineering, HKUST</span><span class="award-year"></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Experience -------------------------------------------------------->
+  <section class="section" id="experience" aria-labelledby="experience-title">
+    <div class="container section-grid">
+      <header class="section-head">
+        <span class="section-index" aria-hidden="true">02</span>
+        <h2 class="section-title" id="experience-title" data-i18n="experience_title">Experience</h2>
+      </header>
+
+      <div class="section-body">
+        <h3 class="sub-head" data-i18n="exp_group_tech">Engineering</h3>
+        <div class="entry-list">
+          <article class="entry">
+            <div class="entry-meta">
+              <span class="entry-date" data-i18n="exp_hko_date">Jun – Aug 2025</span>
+              <span class="entry-place" data-i18n="place_hongkong">Hong Kong</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="entry-title"><a href="https://www.hko.gov.hk/en/" target="_blank" rel="noopener"><span data-i18n="exp_hko_name">Hong Kong Observatory</span></a></h3>
+              <p class="entry-role" data-i18n="exp_hko_role">Summer placement · Information Technology Management Division</p>
+              <p class="scope" data-i18n="scope_solo8">Solo project · 8 weeks</p>
+              <ul class="entry-points">
+                <li data-i18n="exp_hko_p1">Built automatic transcription for weather TV broadcasts in Cantonese and English, and owned the whole pipeline: data curation, a compressed transcription model, a FastAPI backend and a React interface.</li>
+                <li data-i18n="exp_hko_p2">Reduced model size by over 90% through knowledge distillation and 4-bit quantization, while preserving bilingual transcription quality.</li>
+                <li data-i18n="exp_hko_p3">Deployed inside a secure internal government environment, where it received positive feedback on usability and interface design.</li>
+              </ul>
+              <ul class="chips">
+                <li class="chip" data-i18n="tag_asr">Speech recognition</li>
+                <li class="chip" data-i18n="tag_compress">Model compression</li>
+                <li class="chip">FastAPI</li>
+                <li class="chip">React</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="entry" id="exp-library">
+            <div class="entry-meta">
+              <span class="entry-date" data-i18n="exp_lib_date">Sep – Dec 2024</span>
+              <span class="entry-place" data-i18n="place_hongkong">Hong Kong</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="entry-title"><span data-i18n="exp_lib_name">HKUST Library · Data Services</span></h3>
+              <p class="entry-role" data-i18n="exp_lib_role">Developer · DS Colab project P003</p>
+              <ul class="entry-points">
+                <li data-i18n="exp_lib_p1">Built a bilingual (English/Chinese) topic-modelling app with Streamlit and BERTopic that gives non-technical researchers no-code semantic analysis.</li>
+                <li data-i18n="exp_lib_p2">Wrote custom Chinese text segmentation to fix tokenization failures on non-English corpora, and interactive visualizations that make the model's output interpretable for non-technical researchers.</li>
+                <li data-i18n="exp_lib_p3">The work was presented at the Global Digital Humanities Symposium 2025, with me as second author, and I received the HKUST Library Outstanding Student Helper Award (2024).</li>
+              </ul>
+              <ul class="chips">
+                <li class="chip">NLP</li>
+                <li class="chip" data-i18n="tag_topic">Topic modelling</li>
+                <li class="chip">BERTopic</li>
+                <li class="chip">Streamlit</li>
+              </ul>
+              <p class="entry-links">
+                <a href="https://library.hkust.edu.hk/ds/project/p003/" target="_blank" rel="noopener"><span data-i18n="link_project_page">Project page</span> <span class="ext" aria-hidden="true">↗</span></a>
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="sub-head" data-i18n="exp_group_comm">Teaching and communication</h3>
+        <div class="entry-list">
+          <article class="entry">
+            <div class="entry-meta">
+              <span class="entry-date" data-i18n="exp_ta_date">Dec 2025 – Jan 2026</span>
+              <span class="entry-place" data-i18n="place_hongkong">Hong Kong</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="entry-title" data-i18n="exp_ta_name">HKUST · COMP1023 Introduction to Python Programming</h3>
+              <p class="entry-role" data-i18n="exp_ta_role">Undergraduate teaching assistant</p>
+              <ul class="entry-points">
+                <li data-i18n="exp_ta_p1">Designed beginner-friendly labs and assignments with interactive interfaces and automated graders.</li>
+                <li data-i18n="exp_ta_p2">Reviewed assignment specifications and course materials, and gave written feedback to the teaching team.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="entry">
+            <div class="entry-meta">
+              <span class="entry-date" data-i18n="exp_dao_date">Jan – Dec 2025</span>
+              <span class="entry-place" data-i18n="place_remote">Remote</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="entry-title" data-i18n="exp_dao_name">HKUST Development and Alumni Office</h3>
+              <p class="entry-role" data-i18n="exp_dao_role">Part-time content producer</p>
+              <ul class="entry-points">
+                <li data-i18n="exp_dao_p1">Produced about ten pieces: posts for the office's WeChat official account and material for internal promotional booklets.</li>
+                <li data-i18n="exp_dao_p2">Translated website content into Chinese for bilingual English/Chinese websites.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="entry">
+            <div class="entry-meta">
+              <span class="entry-date" data-i18n="exp_urao_date">Jan 2023 – Jun 2026</span>
+              <span class="entry-place" data-i18n="place_hongkong">Hong Kong</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="entry-title" data-i18n="exp_urao_name">HKUST Undergraduate Recruitment and Admissions Office</h3>
+              <p class="entry-role" data-i18n="exp_urao_role">Deputy Head Student Ambassador (2025–2026) · Student Ambassador (2023–2024)</p>
+              <ul class="entry-points">
+                <li data-i18n="exp_urao_p1">Represented HKUST to prospective students from Mainland China, Taiwan and Macau, answering applicants' questions in an official, professional voice.</li>
+                <li data-i18n="exp_urao_p2">Ran information sessions and applicant interviews, took part in online webinars with 200–300 attendees, and worked on the school's WeChat official account.</li>
+                <li data-i18n="exp_urao_p3">Aug – Dec 2024: one of the first student helpers on the ambassadors' new Xiaohongshu (RedNote) account. With one other student I published about 30–40 posts, writing the copy and making poster-style graphics. The account now has over 6,000 followers — a team effort.</li>
+              </ul>
+            </div>
+          </article>
         </div>
       </div>
     </div>
-  </header>
+  </section>
 
-  <div class="main-container">
-    <aside class="sidebar">
-      <img src="images/portrait.jpg" alt="Yuning Wang" class="portrait">
-      <h1>Yuning Wang</h1>
-      <br>
-      <p data-i18n="sidebar_summary">I am interested in developing trustworthy and socially grounded AI systems that are technically rigorous, transparent in use, and responsive to long-term public benefit.</p>
+  <!-- 03 Projects ---------------------------------------------------------->
+  <section class="section" id="projects" aria-labelledby="projects-title">
+    <div class="container section-grid">
+      <header class="section-head">
+        <span class="section-index" aria-hidden="true">03</span>
+        <h2 class="section-title" id="projects-title" data-i18n="projects_title">Projects</h2>
+      </header>
 
-      <ul class="contact-links">
-        <li><a href="tel:+85284902968">+852 8490 2968</a></li>
-        <li><a href="mailto:wyning2004@gmail.com">wyning2004@gmail.com</a></li>
-      </ul>
+      <div class="section-body">
+        <p class="section-intro" data-i18n="projects_intro">Each project notes its scope: work of my own, or results shared with a team.</p>
+        <div class="entry-list">
+          <article class="entry" id="proj-jobs">
+            <div class="entry-meta">
+              <span class="entry-date" data-i18n="proj_jobs_date">Sep 2026 – now</span>
+              <span class="entry-place" data-i18n="place_stockholm">Stockholm</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="entry-title" data-i18n="proj_jobs_name">Stockholm job pipeline</h3>
+              <p class="entry-role" data-i18n="proj_jobs_role">Personal project · designed and built with Claude Code</p>
+              <p class="scope" data-i18n="scope_solo">Solo</p>
+              <ul class="entry-points">
+                <li data-i18n="proj_jobs_p1">A Python system that fetches Stockholm job ads twice a day, filters and scores them, prepares tailored CV drafts and tracks my applications. It never submits anything.</li>
+                <li data-i18n="proj_jobs_p2">Cheap rules run first — expired ads, location, Swedish required, clearance, seniority, duplicates — so no LLM tokens are spent on clear misses. Claude Haiku then triages the rest, and Claude Sonnet scores the top 15 into structured JSON.</li>
+                <li data-i18n="proj_jobs_p3">Built with safety and honesty in mind: ads are treated as untrusted input with tools disabled, token cost is logged on every run, and every CV claim must trace back to an evidence bank before I sign off on the diff.</li>
+                <li data-i18n="proj_jobs_p4">So far (17 Sep – 3 Dec 2026): 9,499 postings ingested, 240 through the rules, 142 scored by an LLM — 418 LLM calls for about USD 8.27 in total.</li>
+              </ul>
+              <ul class="chips">
+                <li class="chip">Python</li>
+                <li class="chip">SQLite</li>
+                <li class="chip">Claude API</li>
+                <li class="chip">pytest</li>
+                <li class="chip">launchd</li>
+              </ul>
+            </div>
+          </article>
 
-      <div class="toolbar">
-        <div class="sidebar-actions">
-          <div class="icon-item">
-            <a class="icon-link" href="https://linkedin.com/in/yuning-wang-10888a321/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 10.55H5.67V18H8.34V10.55ZM7 6.3A1.55 1.55 0 1 0 7 9.4A1.55 1.55 0 1 0 7 6.3ZM18.33 13.46C18.33 11.05 16.81 10.27 15.52 10.27C14.47 10.27 13.81 10.85 13.52 11.26V10.55H10.96V18H13.63V13.97C13.63 12.91 13.83 11.88 15.15 11.88C16.45 11.88 16.47 13.1 16.47 14.03V18H19.14L18.33 13.46Z"/>
-              </svg>
-            </a>
-            <span class="icon-label" data-i18n="label_linkedin">LinkedIn</span>
-          </div>
-          <div class="icon-item">
-            <a class="icon-link" href="assets/cv_wang_yuning.pdf" target="_blank" rel="noreferrer" aria-label="Curriculum Vitae">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M14 2H7C5.9 2 5 2.9 5 4V20C5 21.1 5.9 22 7 22H17C18.1 22 19 21.1 19 20V7L14 2ZM13 9V3.5L17.5 8H14C13.45 8 13 8.45 13 9ZM9 13H15V15H9V13ZM9 17H15V19H9V17ZM9 9H11V11H9V9Z"/>
-              </svg>
-            </a>
-            <span class="icon-label" data-i18n="label_cv">CV</span>
-          </div>
+          <article class="entry" id="proj-robo">
+            <div class="entry-meta">
+              <span class="entry-date" data-i18n="proj_robo_date">Jun 2025 – 2026</span>
+              <span class="entry-place" data-i18n="place_hongkong">Hong Kong</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="entry-title" data-i18n="proj_robo_name">RoboAnalyzer: automated emergent stock analysis</h3>
+              <p class="entry-role" data-i18n="proj_robo_role">HKUST final-year project · grade A · supervised by Prof. Yangqiu Song</p>
+              <p class="scope" data-i18n="scope_team3">Team of 3 · my modules: LLM analysis and backtesting · 23 of 61 commits</p>
+              <ul class="entry-points">
+                <li data-i18n="proj_robo_p1">Screens stocks that move more than 5% in a day, then issues schema-validated BUY / SELL / HOLD decisions with written rationales.</li>
+                <li data-i18n="proj_robo_p2">I built a schema-first pipeline that rejects malformed LLM output before risk control, and a backtesting engine on Backtrader that replays signals on daily OHLCV data with configurable fees, slippage and stop-loss.</li>
+                <li data-i18n="proj_robo_p3">Benchmarked against buy-and-hold, SMA and RSI baselines over three stock baskets: maximum drawdown stayed at or below 2.1% in every setup, the lowest of the four in two of three — though on raw return the strategies trailed RSI.</li>
+              </ul>
+              <ul class="chips">
+                <li class="chip">Python</li>
+                <li class="chip" data-i18n="tag_llm">LLM integration</li>
+                <li class="chip">JSON Schema</li>
+                <li class="chip">Backtrader</li>
+                <li class="chip">Streamlit</li>
+              </ul>
+              <p class="entry-links">
+                <a href="https://github.com/Juin28/RoboAnalyzer" target="_blank" rel="noopener"><span data-i18n="link_github">Code on GitHub</span> <span class="ext" aria-hidden="true">↗</span></a>
+              </p>
+            </div>
+          </article>
+
+          <article class="entry">
+            <div class="entry-meta">
+              <span class="entry-date" data-i18n="proj_vision_date">Apr – May 2025</span>
+              <span class="entry-place" data-i18n="place_stockholm">Stockholm</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="entry-title" data-i18n="proj_vision_name">Advanced fine-tuning and semi-supervised methods in vision</h3>
+              <p class="entry-role" data-i18n="proj_vision_role">KTH DD2424 Deep Learning in Data Science · Prof. Josephine Sullivan</p>
+              <p class="scope" data-i18n="scope_group">Group project</p>
+              <ul class="entry-points">
+                <li data-i18n="proj_vision_p1">Compared fine-tuning ResNet-152 and ViT on the Oxford-IIIT Pet dataset.</li>
+                <li data-i18n="proj_vision_p2">Group results: LoRA cut trainable parameters by over 99%, and pseudo-labelling raised accuracy from 50.7% to 74.9% using only 10% of the labels.</li>
+              </ul>
+              <ul class="chips">
+                <li class="chip">PyTorch</li>
+                <li class="chip">ResNet</li>
+                <li class="chip">ViT</li>
+                <li class="chip">LoRA</li>
+                <li class="chip" data-i18n="tag_semi">Semi-supervised learning</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="entry">
+            <div class="entry-meta">
+              <span class="entry-date" data-i18n="proj_atlas_date">Jan – Mar 2025</span>
+              <span class="entry-place" data-i18n="place_stockholm">Stockholm</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="entry-title" data-i18n="proj_atlas_name">Income vs. Expense Atlas</h3>
+              <p class="entry-role" data-i18n="proj_atlas_role">KTH Information Visualization · Prof. Tino Weinkauf</p>
+              <p class="scope" data-i18n="scope_group">Group project</p>
+              <ul class="entry-points">
+                <li data-i18n="proj_atlas_p1">A responsive web tool that maps purchasing power across 680+ cities, with choropleth maps and linked scatter plots.</li>
+              </ul>
+              <ul class="chips">
+                <li class="chip">JavaScript</li>
+                <li class="chip">HTML/CSS</li>
+                <li class="chip" data-i18n="tag_dataviz">Data visualization</li>
+              </ul>
+              <p class="entry-links">
+                <a href="https://github.com/Juin28/Income_Expense_Atlas" target="_blank" rel="noopener"><span data-i18n="link_github">Code on GitHub</span> <span class="ext" aria-hidden="true">↗</span></a>
+              </p>
+            </div>
+          </article>
         </div>
-        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle color theme" aria-pressed="false">
-          <span class="theme-toggle-icon" aria-hidden="true">◐</span>
-          <span id="theme-toggle-label">Dark mode</span>
-        </button>
       </div>
-    </aside>
+    </div>
+  </section>
 
-    <main class="content-area">
-      <section id="education" class="tab-pane active" role="tabpanel" aria-labelledby="tab-education">
-        <div class="section-intro">
-          <h2 data-i18n="education_title">Education</h2>
-        </div>
+  <!-- 04 Research ---------------------------------------------------------->
+  <section class="section" id="research" aria-labelledby="research-title">
+    <div class="container section-grid">
+      <header class="section-head">
+        <span class="section-index" aria-hidden="true">04</span>
+        <h2 class="section-title" id="research-title" data-i18n="research_title">Research</h2>
+      </header>
 
-        <div class="entry">
-          <div class="entry-body">
-            <div class="entry-header">
-              <h3><a href="https://hkust.edu.hk/" target="_blank" rel="noreferrer" data-i18n="edu_hkust_title">The Hong Kong University of Science and Technology</a></h3>
-              <span class="date" data-i18n="edu_hkust_date">Sep 2022 - Jun 2026 (expected)</span>
+      <div class="section-body">
+        <p class="section-intro" data-i18n="research_intro">I'm interested in using ML to make cities more efficient and sustainable, in how pets, nature and people relate in the age of AI, in ML for healthcare — and in understanding LLMs more deeply.</p>
+        <div class="entry-list">
+          <article class="entry">
+            <div class="entry-meta">
+              <span class="entry-date" data-i18n="res_urop_date">Jun 2024 – Apr 2025</span>
+              <span class="entry-place" data-i18n="place_hongkong">Hong Kong</span>
             </div>
-            <span class="sub" data-i18n="edu_hkust_sub">Bachelor of Engineering in Computer Science, Minor in Mathematics | Hong Kong</span>
-            <ul>
-              <li data-i18n="edu_hkust_li1">CGA 4.064/4.3, ranked 3rd out of 145.</li>
-              <li data-i18n="edu_hkust_li2">GRE: Verbal 152, Quantitative 170, Analytical Writing 4.0.</li>
-              <li data-i18n="edu_hkust_li3">Courses with distinction include Programming (Python, Java, C++), Design and Analysis of Algorithms, Artificial Intelligence, Data Visualization, Operating Systems, Probability and Statistics, Linear Algebra, and Economics.</li>
-              <li data-i18n="edu_hkust_li4">Honors and awards: University Admission Scholarship, Mr. Andrew Shiu-Keung Fung Scholarship, Lee Hysan Foundation Exchange Scholarship, SENG Dean's List.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="entry">
-          <div class="entry-body">
-            <div class="entry-header">
-              <h3><a href="https://www.kth.se/en" target="_blank" rel="noreferrer" data-i18n="edu_kth_title">Royal Institute of Technology (KTH)</a></h3>
-              <span class="date" data-i18n="edu_kth_date">Jan 2025 - Jun 2025</span>
+            <div class="entry-main">
+              <h3 class="entry-title" data-i18n="res_urop_name">Speech-to-OverpassQL</h3>
+              <p class="entry-role" data-i18n="res_urop_role">UROP research assistant, HKUST · supervised by Prof. Raymond Chi-Wing Wong</p>
+              <ul class="entry-points">
+                <li data-i18n="res_urop_p1">Goal: turn spoken questions into OverpassQL queries for OpenStreetMap.</li>
+                <li data-i18n="res_urop_p2">Built a dataset of 8,351 speech–query pairs (about 11.8 hours of audio) by synthesising speech with Edge TTS from an existing text-to-OverpassQL corpus, split into train, dev and test sets.</li>
+                <li data-i18n="res_urop_p3">Ran preliminary experiments with a Whisper ASR + LLM pipeline, and reviewed end-to-end speech-to-query architectures.</li>
+                <li data-i18n="res_urop_p4">After a literature review across NLP and speech recognition, assessed whether direct speech-to-OverpassQL translation is feasible, and documented it in a progress report.</li>
+              </ul>
+              <ul class="chips">
+                <li class="chip" data-i18n="tag_speech">Speech</li>
+                <li class="chip">Whisper</li>
+                <li class="chip">Edge TTS</li>
+                <li class="chip">OpenStreetMap</li>
+              </ul>
             </div>
-            <span class="sub" data-i18n="edu_kth_sub">Exchange student, School of Electrical Engineering and Computer Science (EECS) | Stockholm, Sweden</span>
-            <ul>
-              <li data-i18n="edu_kth_li1">Performed excellently in Software Engineering, Information Visualization, Deep Learning in Data Science, and Optimization.</li>
-              <li data-i18n="edu_kth_li2">Built a stronger understanding of Swedish history, society, and culture alongside the technical exchange.</li>
-            </ul>
+          </article>
+        </div>
+
+        <h3 class="sub-head" data-i18n="pubs_title">Publications and presentations</h3>
+        <figure class="publication">
+          <p lang="en">Yip, S. L. &amp; <strong>Wang, Y.</strong> (2025). <em>From Challenges to Solutions: Insights from Our Journey of Developing a Topic Modeling Tool for English and Chinese.</em> Presented at the Global Digital Humanities Symposium (GDHS), Michigan State University. <a href="https://doi.org/10.17613/sb0t9-qp319" target="_blank" rel="noopener">doi:10.17613/sb0t9-qp319</a></p>
+          <figcaption class="pub-note" data-i18n="pub_1_note">Grew out of my <a href="#exp-library">HKUST Library project</a>; I am the second author.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Skills ------------------------------------------------------------>
+  <section class="section" id="skills" aria-labelledby="skills-title">
+    <div class="container section-grid">
+      <header class="section-head">
+        <span class="section-index" aria-hidden="true">05</span>
+        <h2 class="section-title" id="skills-title" data-i18n="skills_title">Skills</h2>
+      </header>
+
+      <div class="section-body">
+        <dl class="rows">
+          <div class="row">
+            <dt data-i18n="skill_prog_label">Programming</dt>
+            <dd data-i18n="skill_prog">Python (main language) · JavaScript · HTML/CSS · TypeScript (learning)</dd>
           </div>
-        </div>
-
-        <div class="entry">
-          <div class="entry-body">
-            <div class="entry-header">
-              <h3><a href="https://www.usfq.edu.ec/en" target="_blank" rel="noreferrer" data-i18n="edu_usfq_title">Universidad San Francisco de Quito</a></h3>
-              <span class="date" data-i18n="edu_usfq_date">Oct 2025 - Dec 2025</span>
-            </div>
-            <span class="sub" data-i18n="edu_usfq_sub">Virtual exchange student | Quito, Ecuador</span>
-            <ul>
-              <li data-i18n="edu_usfq_li1">Developed fundamental drawing skills through still life and landscape practice.</li>
-            </ul>
+          <div class="row">
+            <dt data-i18n="skill_ml_label">Machine learning</dt>
+            <dd data-i18n="skill_ml">PyTorch · NumPy · Whisper · BERTopic · LoRA · knowledge distillation · 4-bit quantization · pseudo-labelling · LLM integration with JSON-schema validation</dd>
           </div>
-        </div>
-      </section>
-
-      <section id="experience" class="tab-pane" role="tabpanel" aria-labelledby="tab-experience">
-        <div class="section-intro">
-          <h2 data-i18n="experience_title">Experience</h2>
-        </div>
-
-        <div class="subsection-divider">
-          <h3 data-i18n="experience_industry">Industry &amp; Technical Experience</h3>
-        </div>
-
-        <div class="entry">
-          <div class="entry-header">
-            <h3 data-i18n="exp_hko_title">Hong Kong Observatory (HKO)</h3>
-            <span class="date" data-i18n="exp_hko_date">Jun 2025 - Aug 2025</span>
+          <div class="row">
+            <dt data-i18n="skill_eng_label">Engineering</dt>
+            <dd>FastAPI · React · Streamlit · Backtrader · Git · LaTeX · Claude Code</dd>
           </div>
-          <span class="sub" data-i18n="exp_hko_sub">Summer Placement, Information Technology Management | Hong Kong</span>
-          <ul>
-            <li data-i18n="exp_hko_li1">Spearheaded an 8-week solo project to deploy a distilled LLM for automated weather TV transcription, handling the full pipeline from data curation to FastAPI and React implementation.</li>
-            <li data-i18n="exp_hko_li2">Achieved more than 90% model size reduction via knowledge distillation and 4-bit quantization while preserving bilingual Cantonese and English quality.</li>
-            <li data-i18n="exp_hko_li3">Delivered a production-ready tool in a secure environment and received positive feedback for customized UI and UX.</li>
-          </ul>
-        </div>
-
-        <div class="entry" id="hkust-library-project">
-          <div class="entry-header">
-            <h3 data-i18n="exp_library_title">HKUST Library</h3>
-            <span class="date" data-i18n="exp_library_date">Sep 2024 - Dec 2024</span>
+          <div class="row">
+            <dt data-i18n="skill_math_label">Mathematics</dt>
+            <dd data-i18n="skill_math">Linear algebra · probability and statistics · optimization · learning theory</dd>
           </div>
-          <span class="sub" data-i18n="exp_library_sub">Developer, DS Colab Project | Hong Kong</span>
-          <ul>
-            <li data-i18n="exp_library_li1">Engineered a bilingual topic modeling application using Streamlit and BERTopic for no-code semantic analysis in digital humanities research.</li>
-            <li data-i18n="exp_library_li2">Implemented custom Chinese text segmentation to resolve tokenization issues for non-English datasets.</li>
-            <li data-i18n="exp_library_li3">Developed interactive visualizations that made complex model outputs interpretable for researchers.</li>
-          </ul>
-        </div>
-
-        <div class="subsection-divider">
-          <h3 data-i18n="experience_teaching">Teaching &amp; Leadership</h3>
-        </div>
-
-        <div class="entry">
-          <div class="entry-header">
-            <h3 data-i18n="exp_ta_title">Department of Computer Science and Engineering (CSE), HKUST</h3>
-            <span class="date" data-i18n="exp_ta_date">Dec 2025 - Jan 2026</span>
+          <div class="row">
+            <dt data-i18n="skill_design_label">Design and content</dt>
+            <dd data-i18n="skill_design">Figma · Canva · iMovie · CapCut · copywriting for WeChat and Xiaohongshu</dd>
           </div>
-          <span class="sub" data-i18n="exp_ta_sub">Teaching Assistant of COMP 1023: Introduction to Python Programming</span>
-          <ul>
-            <li data-i18n="exp_ta_li1">Designed beginner-friendly assignments with interactive UIs and autograders.</li>
-            <li data-i18n="exp_ta_li2">Reviewed course materials and gave feedback.</li>
-          </ul>
-        </div>
+        </dl>
 
-        <div class="entry">
-          <div class="entry-header">
-            <h3 data-i18n="exp_urao_title">Undergraduate Recruitment and Admissions Office (URAO), HKUST</h3>
-            <span class="date" data-i18n="exp_urao_date">2023 - 2026</span>
+        <h3 class="sub-head" data-i18n="lang_title">Languages</h3>
+        <dl class="lang-grid">
+          <div class="lang-card">
+            <dt data-i18n="lang_mandarin">Mandarin</dt>
+            <dd data-i18n="level_native">Native</dd>
           </div>
-          <span class="sub" data-i18n="exp_urao_sub">Deputy Head Student Ambassador</span>
-          <ul>
-            <li data-i18n="exp_urao_li1">Led the Greater China recruitment team to conduct info sessions and interviews.</li>
-            <li data-i18n="exp_urao_li2">Managed official social media channels (WeChat, Rednote), directing content creation and engagement strategies.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="projects" class="tab-pane" role="tabpanel" aria-labelledby="tab-projects">
-        <div class="section-intro">
-          <h2 data-i18n="projects_title">Projects</h2>
-        </div>
-
-        <div class="entry">
-          <div class="entry-header">
-            <h3 data-i18n="proj_robo_title">RoboAnalyzer: Automatic Emergent Stock Analysis System</h3>
-            <span class="date" data-i18n="proj_robo_date">Jun 2025 - Present</span>
+          <div class="lang-card">
+            <dt data-i18n="lang_cantonese">Cantonese</dt>
+            <dd data-i18n="level_fluent">Fluent</dd>
           </div>
-          <span class="sub" data-i18n="proj_robo_sub">Final Year Project, supervised by Prof. Yangqiu Song | HKUST</span>
-          <ul>
-            <li data-i18n="proj_robo_li1">Architected an automated pipeline identifying emergent stocks integrating LLM agents for analysis.</li>
-            <li data-i18n="proj_robo_li2">Built a Streamlit dashboard for real-time engagement.</li>
-            <li data-i18n="proj_robo_li3">Developed a Backtrader engine to simulate momentum strategies.</li>
-          </ul>
-          <div class="tag-row">
-            <span class="tag">LLM Agents</span>
-            <span class="tag">Backtrader</span>
-            <span class="tag">Streamlit</span>
+          <div class="lang-card">
+            <dt data-i18n="lang_english">English</dt>
+            <dd data-i18n="level_ielts">IELTS 8.0</dd>
           </div>
-        </div>
-
-        <div class="entry">
-          <div class="entry-header">
-            <h3 data-i18n="proj_vision_title">Advanced Fine-tuning &amp; Semi-supervised Methods in Vision</h3>
-            <span class="date" data-i18n="proj_vision_date">Apr 2025 - May 2025</span>
+          <div class="lang-card">
+            <dt data-i18n="lang_swedish">Swedish</dt>
+            <dd data-i18n="level_basic">Basic — still learning</dd>
           </div>
-          <span class="sub" data-i18n="proj_vision_sub">Course Project: Deep Learning in Data Science, instructed by Prof. Josephine Sullivan | KTH</span>
-          <ul>
-            <li data-i18n="proj_vision_li1">Conducted a comparative study of ResNet152 vs. ViT on the Oxford-IIIT Pet dataset using LoRA.</li>
-            <li data-i18n="proj_vision_li2">Implemented LoRA to reduce parameters by more than 99% and pseudo-labeling to boost accuracy from 50.7% to 74.9% in limited-label scenarios.</li>
-            <li data-i18n="proj_vision_li3">Awarded best report of the batch during the poster session for experimental depth.</li>
-          </ul>
-          <div class="tag-row">
-            <span class="tag">PyTorch</span>
-            <span class="tag">LoRA</span>
-            <span class="tag">Pseudo-labeling</span>
-            <span class="tag">Vision Transformers</span>
+        </dl>
+        <p class="lang-note" data-i18n="lang_note">I work across English and Chinese: I've translated website content into Chinese, and once a Nordic menu from Swedish into Chinese.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Life -------------------------------------------------------------->
+  <section class="section section--alt" id="life" aria-labelledby="life-title">
+    <div class="container section-grid">
+      <header class="section-head">
+        <span class="section-index" aria-hidden="true">06</span>
+        <h2 class="section-title" id="life-title" data-i18n="life_title">Beyond work</h2>
+      </header>
+
+      <div class="section-body">
+        <p class="section-intro" data-i18n="life_intro">Outside study and work I spend time on calligraphy and drawing, graphic design and video editing, and I like hiking and swimming. Day to day: coffee and exploring Stockholm. I also have a dog and a cat.</p>
+        <dl class="rows rows--compact">
+          <div class="row">
+            <dt data-i18n="life_travel_label">Places so far</dt>
+            <dd data-i18n="life_travel">Australia, New Zealand, Taiwan, Japan, Macau, Sweden, Denmark, Iceland, Norway, Finland, Germany, Belgium, Spain, Austria, Hungary, Czechia and the Netherlands — all five Nordic countries among them.</dd>
           </div>
-        </div>
+        </dl>
+      </div>
+    </div>
 
-        <div class="entry">
-          <div class="entry-header">
-            <h3 data-i18n="proj_atlas_title">Income vs. Expense Atlas</h3>
-            <span class="date" data-i18n="proj_atlas_date">Jan 2025 - Mar 2025</span>
+    <div class="container gallery-wrap">
+      <div class="gallery-head">
+        <h3 class="sub-head" data-i18n="gallery_title">Photography</h3>
+        <p class="gallery-hint" data-i18n="gallery_hint">Photos from my travels. Select one to see it larger.</p>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <!-- Contact -------------------------------------------------------------->
+  <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <div class="container section-grid">
+      <header class="section-head">
+        <span class="section-index" aria-hidden="true">07</span>
+      </header>
+
+      <div class="section-body">
+        <h2 class="contact-title" id="contact-title" data-i18n="contact_title">Say hej.</h2>
+        <p class="section-intro" data-i18n="contact_text">Email is the best way to reach me. I'm happy to talk about ML roles, internships and part-time work in Stockholm.</p>
+        <dl class="contact-list">
+          <div class="contact-item">
+            <dt data-i18n="contact_email_label">Email</dt>
+            <dd><a href="mailto:wyning2004@gmail.com">wyning2004@gmail.com</a></dd>
           </div>
-          <span class="sub" data-i18n="proj_atlas_sub">Course Project: Information Visualization, instructed by Prof. Tino Weinkauf | KTH</span>
-          <ul>
-            <li data-i18n="proj_atlas_li1">Developed a responsive visualization tool mapping purchasing power across 680+ cities.</li>
-            <li data-i18n="proj_atlas_li2">Used dynamic choropleth maps and scatter plots to support city-level comparison.</li>
-          </ul>
-          <div class="tag-row">
-            <span class="tag">Information Visualization</span>
-            <span class="tag">Choropleth Maps</span>
-            <span class="tag">Scatter Plots</span>
+          <div class="contact-item">
+            <dt>LinkedIn</dt>
+            <dd><a href="https://linkedin.com/in/yuning-wang-10888a321/" target="_blank" rel="noopener">yuning-wang-10888a321 <span class="ext" aria-hidden="true">↗</span></a></dd>
           </div>
-        </div>
-      </section>
-
-      <section id="research" class="tab-pane" role="tabpanel" aria-labelledby="tab-research">
-        <div class="section-intro">
-          <h2 data-i18n="research_title">Research</h2>
-        </div>
-
-        <div class="subsection-divider">
-          <h3 data-i18n="research_experience">Research Experience</h3>
-        </div>
-
-        <div class="entry">
-          <div class="entry-header">
-            <h3 data-i18n="research_urop_title">Undergraduate Research Opportunities Program (UROP)</h3>
-            <span class="date" data-i18n="research_urop_date">Jun 2024 - Apr 2025</span>
+          <div class="contact-item">
+            <dt data-i18n="contact_phone_label">Phone</dt>
+            <dd><a href="tel:+85284902968">+852 8490 2968</a></dd>
           </div>
-          <span class="sub" data-i18n="research_urop_sub">Speech-to-OverpassQL Model, supervised by Prof. Raymond Chi-Wing Wong | HKUST</span>
-          <ul>
-            <li data-i18n="research_urop_li1">Conducted literature review on NLP and speech recognition.</li>
-            <li data-i18n="research_urop_li2">Investigated the feasibility of direct Speech-to-OverpassQL translation for OpenStreetMap queries.</li>
-          </ul>
-        </div>
+          <div class="contact-item">
+            <dt data-i18n="contact_cv_label">CV</dt>
+            <dd><a href="assets/cv_wang_yuning.pdf" target="_blank" rel="noopener"><span data-i18n="contact_cv_link">Download PDF</span> <span class="ext" aria-hidden="true">↗</span></a></dd>
+          </div>
+          <div class="contact-item">
+            <dt data-i18n="contact_location_label">Based in</dt>
+            <dd data-i18n="contact_location">Stockholm · originally from Hong Kong</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
 
-        <div class="subsection-divider">
-          <h3 data-i18n="research_publications">Publications &amp; Presentations</h3>
-        </div>
-
-        <div class="publication">
-          <p data-i18n-html="publication_p1">Yip, S. L. and Wang, Y. (2025). <em>From Challenges to Solutions: Insights from Our Journey of Developing a Topic Modeling Tool for English and Chinese.</em> Presented at the Global Digital Humanities Symposium (GDHS), Michigan State University. <a href="https://doi.org/10.17613/sb0t9-qp319" target="_blank" rel="noreferrer">doi.org/10.17613/sb0t9-qp319</a></p>
-          <p data-i18n-html="publication_p2">This presentation grew out of the <a href="#hkust-library-project" onclick="openExperienceProject(event, 'hkust-library-project')">HKUST Library topic modeling project</a>.</p>
-        </div>
-      </section>
-
-      <section id="elsewhere" class="tab-pane" role="tabpanel" aria-labelledby="tab-elsewhere">
-        <div class="section-intro">
-          <h2 data-i18n="beyond_title">Beyond Work</h2>
-        </div>
-        <div class="subsection-divider">
-          <h3 data-i18n="beyond_gallery_title">Photography</h3>
-        </div>
-
-        <div class="photo-gallery" id="photo-gallery" aria-label="Photography gallery"></div>
-      </section>
-    </main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© 2026 Yuning Wang · <span data-i18n="footer_updated">Last updated December 2026</span></p>
+    <p><a href="#top"><span data-i18n="footer_top">Back to top</span> <span aria-hidden="true">↑</span></a></p>
   </div>
-</div>
+</footer>
 
-<script>
-  const themeStorageKey = 'preferred-theme';
-  const languageStorageKey = 'preferred-language';
-  const root = document.documentElement;
-  const themeToggle = document.getElementById('theme-toggle');
-  const themeToggleLabel = document.getElementById('theme-toggle-label');
-  const languageButtons = Array.from(document.querySelectorAll('.lang-btn'));
-  const photoGallery = document.getElementById('photo-gallery');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-  let currentLanguage = 'en';
-
-  const photographyItems = [
-    { src: 'images/photography/IMG_9856.jpeg', alt: 'Photography image IMG_9856', year: '2023', location: 'Tibet' },
-    { src: 'images/photography/IMG_0006.jpeg', alt: 'Photography image IMG_0006', year: '2025', location: 'Calp' },
-    { src: 'images/photography/IMG_0719.jpeg', alt: 'Photography image IMG_0719', year: '2025', location: 'Schwangau' },
-    { src: 'images/photography/IMG_1170.jpeg', alt: 'Photography image IMG_1170', year: '2025', location: 'Königssee' },
-    { src: 'images/photography/IMG_2291.jpeg', alt: 'Photography image IMG_2291', year: '2025', location: 'Tromsø' },
-    { src: 'images/photography/IMG_2335.jpeg', alt: 'Photography image IMG_2335', year: '2025', location: 'Tromsø' },
-    { src: 'images/photography/IMG_2360.jpeg', alt: 'Photography image IMG_2360', year: '2024', location: 'Suzhou' },
-    { src: 'images/photography/IMG_3120.jpeg', alt: 'Photography image IMG_3120', year: '2025', location: 'Stockholm' },
-    { src: 'images/photography/IMG_3308.jpeg', alt: 'Photography image IMG_3308', year: '2025', location: 'Stockholm' },
-    { src: 'images/photography/IMG_3586.jpeg', alt: 'Photography image IMG_3586', year: '2024', location: 'Taichung' },
-    { src: 'images/photography/IMG_3612.jpeg', alt: 'Photography image IMG_3612', year: '2024', location: 'Taichung' },
-    { src: 'images/photography/IMG_3869.jpeg', alt: 'Photography image IMG_3869', year: '2024', location: 'Alishan' },
-    { src: 'images/photography/IMG_4079.jpeg', alt: 'Photography image IMG_4079', year: '2024', location: 'Kaohsiung' },
-    { src: 'images/photography/IMG_4197.jpeg', alt: 'Photography image IMG_4197', year: '2025', location: 'Stockholm' },
-    { src: 'images/photography/IMG_4580.jpeg', alt: 'Photography image IMG_4580', year: '2023', location: 'Sydney' },
-    { src: 'images/photography/IMG_4874.jpeg', alt: 'Photography image IMG_4874', year: '2025', location: 'Taipei' },
-    { src: 'images/photography/IMG_4904.jpeg', alt: 'Photography image IMG_4904', year: '2025', location: 'Stockholm' },
-    { src: 'images/photography/IMG_5620.jpeg', alt: 'Photography image IMG_5620', year: '2023', location: 'Auckland' },
-    { src: 'images/photography/IMG_6626.jpeg', alt: 'Photography image IMG_6626', year: '2025', location: 'Reykjavík' },
-    { src: 'images/photography/IMG_7530.jpeg', alt: 'Photography image IMG_7530', year: '2025', location: 'Yilan' },
-    { src: 'images/photography/IMG_8101.jpeg', alt: 'Photography image IMG_8101', year: '2025', location: 'Yeliu' },
-    { src: 'images/photography/IMG_8248.jpeg', alt: 'Photography image IMG_8248', year: '2024', location: 'Nara' },
-    { src: 'images/photography/IMG_8438.jpeg', alt: 'Photography image IMG_8438', year: '2025', location: 'Helsinki' },
-    { src: 'images/photography/IMG_8792.jpeg', alt: 'Photography image IMG_8792', year: '2024', location: 'Kyoto' },
-    { src: 'images/photography/IMG_8880.jpeg', alt: 'Photography image IMG_8880', year: '2025', location: 'Copenhagen' },
-    { src: 'images/photography/IMG_9350.jpeg', alt: 'Photography image IMG_9350', year: '2024', location: 'Tokyo' },
-  ];
-
-  const translations = {
-    en: {
-      tab_education: 'Education',
-      tab_experience: 'Experience',
-      tab_projects: 'Projects',
-      tab_research: 'Research',
-      tab_beyond: 'Beyond Work',
-      sidebar_summary: 'I am interested in developing trustworthy and socially grounded AI systems that are technically rigorous, transparent in use, and responsive to long-term public benefit.',
-      label_linkedin: 'LinkedIn',
-      label_cv: 'CV',
-      education_title: 'Education',
-      edu_hkust_title: 'The Hong Kong University of Science and Technology',
-      edu_hkust_date: 'Sep 2022 - Jun 2026 (expected)',
-      edu_hkust_sub: 'Bachelor of Engineering in Computer Science, Minor in Mathematics | Hong Kong',
-      edu_hkust_li1: 'CGA 4.064/4.3, ranked 3rd out of 145.',
-      edu_hkust_li2: 'GRE: Verbal 152, Quantitative 170, Analytical Writing 4.0.',
-      edu_hkust_li3: 'Courses with distinction include Programming (Python, Java, C++), Design and Analysis of Algorithms, Artificial Intelligence, Data Visualization, Operating Systems, Probability and Statistics, Linear Algebra, and Economics.',
-      edu_hkust_li4: "Honors and awards: University Admission Scholarship, Mr. Andrew Shiu-Keung Fung Scholarship, Lee Hysan Foundation Exchange Scholarship, SENG Dean's List.",
-      edu_kth_title: 'Royal Institute of Technology (KTH)',
-      edu_kth_date: 'Jan 2025 - Jun 2025',
-      edu_kth_sub: 'Exchange student, School of Electrical Engineering and Computer Science (EECS) | Stockholm, Sweden',
-      edu_kth_li1: 'Performed excellently in Software Engineering, Information Visualization, Deep Learning in Data Science, and Optimization.',
-      edu_kth_li2: 'Built a stronger understanding of Swedish history, society, and culture alongside the technical exchange.',
-      edu_usfq_title: 'Universidad San Francisco de Quito',
-      edu_usfq_date: 'Oct 2025 - Dec 2025',
-      edu_usfq_sub: 'Virtual exchange student | Quito, Ecuador',
-      edu_usfq_li1: 'Developed fundamental drawing skills through still life and landscape practice.',
-      experience_title: 'Experience',
-      experience_industry: 'Industry & Technical Experience',
-      exp_hko_title: 'Hong Kong Observatory (HKO)',
-      exp_hko_date: 'Jun 2025 - Aug 2025',
-      exp_hko_sub: 'Summer Placement, Information Technology Management | Hong Kong',
-      exp_hko_li1: 'Spearheaded an 8-week solo project to deploy a distilled LLM for automated weather TV transcription, handling the full pipeline from data curation to FastAPI and React implementation.',
-      exp_hko_li2: 'Achieved more than 90% model size reduction via knowledge distillation and 4-bit quantization while preserving bilingual Cantonese and English quality.',
-      exp_hko_li3: 'Delivered a production-ready tool in a secure environment and received positive feedback for customized UI and UX.',
-      exp_library_title: 'HKUST Library',
-      exp_library_date: 'Sep 2024 - Dec 2024',
-      exp_library_sub: 'Developer, DS Colab Project | Hong Kong',
-      exp_library_li1: 'Engineered a bilingual topic modeling application using Streamlit and BERTopic for no-code semantic analysis in digital humanities research.',
-      exp_library_li2: 'Implemented custom Chinese text segmentation to resolve tokenization issues for non-English datasets.',
-      exp_library_li3: 'Developed interactive visualizations that made complex model outputs interpretable for researchers.',
-      experience_teaching: 'Teaching & Leadership',
-      exp_ta_title: 'Department of Computer Science and Engineering (CSE), HKUST',
-      exp_ta_date: 'Dec 2025 - Jan 2026',
-      exp_ta_sub: 'Teaching Assistant of COMP 1023: Introduction to Python Programming',
-      exp_ta_li1: 'Designed beginner-friendly assignments with interactive UIs and autograders.',
-      exp_ta_li2: 'Reviewed course materials and gave feedback.',
-      exp_urao_title: 'Undergraduate Recruitment and Admissions Office (URAO), HKUST',
-      exp_urao_date: '2023 - 2026',
-      exp_urao_sub: 'Deputy Head Student Ambassador',
-      exp_urao_li1: 'Led the Greater China recruitment team to conduct info sessions and interviews.',
-      exp_urao_li2: 'Managed official social media channels (WeChat, Rednote), directing content creation and engagement strategies.',
-      projects_title: 'Projects',
-      proj_robo_title: 'RoboAnalyzer: Automatic Emergent Stock Analysis System',
-      proj_robo_date: 'Jun 2025 - Present',
-      proj_robo_sub: 'Final Year Project, supervised by Prof. Yangqiu Song | HKUST',
-      proj_robo_li1: 'Architected an automated pipeline identifying emergent stocks integrating LLM agents for analysis.',
-      proj_robo_li2: 'Built a Streamlit dashboard for real-time engagement.',
-      proj_robo_li3: 'Developed a Backtrader engine to simulate momentum strategies.',
-      proj_vision_title: 'Advanced Fine-tuning & Semi-supervised Methods in Vision',
-      proj_vision_date: 'Apr 2025 - May 2025',
-      proj_vision_sub: 'Course Project: Deep Learning in Data Science, instructed by Prof. Josephine Sullivan | KTH',
-      proj_vision_li1: 'Conducted a comparative study of ResNet152 vs. ViT on the Oxford-IIIT Pet dataset using LoRA.',
-      proj_vision_li2: 'Implemented LoRA to reduce parameters by more than 99% and pseudo-labeling to boost accuracy from 50.7% to 74.9% in limited-label scenarios.',
-      proj_vision_li3: 'Awarded best report of the batch during the poster session for experimental depth.',
-      proj_atlas_title: 'Income vs. Expense Atlas',
-      proj_atlas_date: 'Jan 2025 - Mar 2025',
-      proj_atlas_sub: 'Course Project: Information Visualization, instructed by Prof. Tino Weinkauf | KTH',
-      proj_atlas_li1: 'Developed a responsive visualization tool mapping purchasing power across 680+ cities.',
-      proj_atlas_li2: 'Used dynamic choropleth maps and scatter plots to support city-level comparison.',
-      research_title: 'Research',
-      research_experience: 'Research Experience',
-      research_urop_title: 'Undergraduate Research Opportunities Program (UROP)',
-      research_urop_date: 'Jun 2024 - Apr 2025',
-      research_urop_sub: 'Speech-to-OverpassQL Model, supervised by Prof. Raymond Chi-Wing Wong | HKUST',
-      research_urop_li1: 'Conducted literature review on NLP and speech recognition.',
-      research_urop_li2: 'Investigated the feasibility of direct Speech-to-OverpassQL translation for OpenStreetMap queries.',
-      research_publications: 'Publications & Presentations',
-      publication_p1: 'Yip, S. L. and Wang, Y. (2025). <em>From Challenges to Solutions: Insights from Our Journey of Developing a Topic Modeling Tool for English and Chinese.</em> Presented at the Global Digital Humanities Symposium (GDHS), Michigan State University. <a href="https://doi.org/10.17613/sb0t9-qp319" target="_blank" rel="noreferrer">doi.org/10.17613/sb0t9-qp319</a>',
-      publication_p2: 'This presentation grew out of the <a href="#hkust-library-project" onclick="openExperienceProject(event, \'hkust-library-project\')">HKUST Library topic modeling project</a>.',
-      beyond_title: 'Beyond Work',
-      beyond_gallery_title: 'Photography',
-      theme_dark: 'Dark mode',
-      theme_light: 'Light mode',
-      theme_aria: 'Toggle color theme'
-    },
-    'zh-Hant': {
-      tab_education: '教育',
-      tab_experience: '經歷',
-      tab_projects: '項目',
-      tab_research: '科研',
-      tab_beyond: '工作之外',
-      sidebar_summary: '我關注如何構建值得信任、立足社會的人工智能系統：它們在技術上嚴謹、在使用上透明，並能回應長期公共利益。',
-      label_linkedin: '領英主頁',
-      label_cv: '個人履歷',
-      education_title: '教育',
-      edu_hkust_title: '香港科技大學',
-      edu_hkust_date: '2022 年 9 月 - 2026 年 6 月（預計）',
-      edu_hkust_sub: '工學學士（計算機科學），數學副修 | 香港',
-      edu_hkust_li1: 'CGA 4.064/4.3，145 人中排名第 3。',
-      edu_hkust_li2: 'GRE：Verbal 152、Quantitative 170、Analytical Writing 4.0。',
-      edu_hkust_li3: '以優異成績修讀的課程包括程式設計（Python、Java、C++）、演算法設計與分析、人工智慧、資料視覺化、作業系統、機率與統計、線性代數及經濟學。',
-      edu_hkust_li4: '榮譽與獎項包括：大學入學獎學金、馮紹強先生獎學金、利希慎基金交流獎學金、工學院院長嘉許名單。',
-      edu_kth_title: '瑞典皇家理工學院（KTH）',
-      edu_kth_date: '2025 年 1 月 - 2025 年 6 月',
-      edu_kth_sub: '交換生，電機工程與計算機科學學院（EECS） | 瑞典斯德哥爾摩',
-      edu_kth_li1: '於軟體工程、資訊視覺化、資料科學中的深度學習及最佳化等課程中表現優異。',
-      edu_kth_li2: '在技術交流之外，也進一步理解了瑞典的歷史、社會與文化。',
-      edu_usfq_title: '基多舊金山大學',
-      edu_usfq_date: '2025 年 10 月 - 2025 年 12 月',
-      edu_usfq_sub: '虛擬交換生 | 厄瓜多基多',
-      edu_usfq_li1: '透過靜物與風景練習，建立了基礎素描能力。',
-      experience_title: '經歷',
-      experience_industry: '產業與技術經驗',
-      exp_hko_title: '香港天文台（HKO）',
-      exp_hko_date: '2025 年 6 月 - 2025 年 8 月',
-      exp_hko_sub: '暑期實習，資訊科技管理組 | 香港',
-      exp_hko_li1: '主導一項為期 8 週的個人專案，部署蒸餾式大型語言模型以自動轉錄天氣電視節目內容，涵蓋從資料整理到 FastAPI 與 React 實作的完整流程。',
-      exp_hko_li2: '透過知識蒸餾與 4-bit 量化，將模型體積縮減超過 90%，同時維持粵語與英語雙語品質。',
-      exp_hko_li3: '在安全環境中交付可投入使用的工具，並因客製化 UI/UX 獲得正面回饋。',
-      exp_library_title: '香港科技大學圖書館',
-      exp_library_date: '2024 年 9 月 - 2024 年 12 月',
-      exp_library_sub: '開發者，DS Colab 專案 | 香港',
-      exp_library_li1: '使用 Streamlit 與 BERTopic 建構雙語主題模型應用，支援數位人文研究中的免程式語意分析。',
-      exp_library_li2: '實作客製化中文斷詞流程，解決非英文資料集的分詞問題。',
-      exp_library_li3: '開發互動式視覺化，協助研究者理解複雜的模型輸出。',
-      experience_teaching: '教學與領導',
-      exp_ta_title: '香港科技大學計算機科學及工程學系（CSE）',
-      exp_ta_date: '2025 年 12 月 - 2026 年 1 月',
-      exp_ta_sub: 'COMP 1023：Python 程式設計導論 助教',
-      exp_ta_li1: '設計具互動介面的初學者作業與自動評分系統。',
-      exp_ta_li2: '審閱課程教材並提供回饋。',
-      exp_urao_title: '香港科技大學本科生招募及入學處（URAO）',
-      exp_urao_date: '2023 年 - 2026 年',
-      exp_urao_sub: '副首席學生大使',
-      exp_urao_li1: '帶領大中華招募團隊舉辦資訊講座與面試。',
-      exp_urao_li2: '管理官方社群媒體（微信、小紅書），統籌內容製作與互動策略。',
-      projects_title: '項目',
-      proj_robo_title: 'RoboAnalyzer：自動新興股票分析系統',
-      proj_robo_date: '2025 年 6 月 - 至今',
-      proj_robo_sub: '畢業專題，指導教授：宋揚求 | 香港科技大學',
-      proj_robo_li1: '設計自動化流程，結合 LLM agents 進行新興股票識別與分析。',
-      proj_robo_li2: '建立 Streamlit 儀表板，支援即時互動與展示。',
-      proj_robo_li3: '開發 Backtrader 引擎以模擬動能策略。',
-      proj_vision_title: '視覺任務中的進階微調與半監督方法',
-      proj_vision_date: '2025 年 4 月 - 2025 年 5 月',
-      proj_vision_sub: '課程專案：資料科學中的深度學習，授課教師：Prof. Josephine Sullivan | KTH',
-      proj_vision_li1: '以 LoRA 比較 ResNet152 與 ViT 在 Oxford-IIIT Pet 資料集上的表現。',
-      proj_vision_li2: '透過 LoRA 將可訓練參數降低超過 99%，並以 pseudo-labeling 將少標註情境下的準確率由 50.7% 提升至 74.9%。',
-      proj_vision_li3: '因實驗深度獲選為該梯次海報展示中的最佳報告。',
-      proj_atlas_title: 'Income vs. Expense Atlas',
-      proj_atlas_date: '2025 年 1 月 - 2025 年 3 月',
-      proj_atlas_sub: '課程專案：資訊視覺化，授課教師：Prof. Tino Weinkauf | KTH',
-      proj_atlas_li1: '開發可回應式視覺化工具，呈現 680+ 城市的購買力差異。',
-      proj_atlas_li2: '使用動態分級設色地圖與散點圖支援城市層級比較。',
-      research_title: '研究',
-      research_experience: '研究經驗',
-      research_urop_title: '本科生研究計劃（UROP）',
-      research_urop_date: '2024 年 6 月 - 2025 年 4 月',
-      research_urop_sub: 'Speech-to-OverpassQL 模型，指導教授：黃志榮 | 香港科技大學',
-      research_urop_li1: '進行 NLP 與語音辨識相關文獻回顧。',
-      research_urop_li2: '探討將語音直接轉換為 OpenStreetMap 查詢語言 OverpassQL 的可行性。',
-      research_publications: '發表與演講',
-      publication_p1: 'Yip, S. L. 與 Wang, Y.（2025）。<em>From Challenges to Solutions: Insights from Our Journey of Developing a Topic Modeling Tool for English and Chinese.</em> 發表於密西根州立大學 Global Digital Humanities Symposium（GDHS）。<a href="https://doi.org/10.17613/sb0t9-qp319" target="_blank" rel="noreferrer">doi.org/10.17613/sb0t9-qp319</a>',
-      publication_p2: '此演講延伸自<a href="#hkust-library-project" onclick="openExperienceProject(event, \'hkust-library-project\')">香港科技大學圖書館主題模型專案</a>。',
-      beyond_title: '工作之外',
-      beyond_gallery_title: '攝影',
-      theme_dark: '深色模式',
-      theme_light: '淺色模式',
-      theme_aria: '切換色彩主題'
-    }
-  };
-
-  function renderPhotographyGallery() {
-    photoGallery.innerHTML = photographyItems.map((item) => `
-      <figure class="photo-card">
-        <img src="${item.src}" alt="${item.alt}" loading="lazy" decoding="async">
-        <figcaption class="photo-overlay">
-          <span class="photo-year">${item.year}</span>
-          <span class="photo-location">${item.location}</span>
-        </figcaption>
-      </figure>
-    `).join('');
-
-    photoGallery.querySelectorAll('.photo-card img').forEach((image) => {
-      const applyOrientationClass = () => {
-        const card = image.closest('.photo-card');
-        if (!card) {
-          return;
-        }
-
-        card.classList.remove('is-landscape', 'is-square', 'is-portrait');
-
-        const ratio = image.naturalWidth / image.naturalHeight;
-        if (ratio >= 1.2) {
-          card.classList.add('is-landscape');
-        } else if (ratio >= 0.9) {
-          card.classList.add('is-square');
-        } else {
-          card.classList.add('is-portrait');
-        }
-      };
-
-      if (image.complete) {
-        applyOrientationClass();
-      } else {
-        image.addEventListener('load', applyOrientationClass, { once: true });
-      }
-    });
-  }
-
-  function getPreferredTheme() {
-    const storedTheme = localStorage.getItem(themeStorageKey);
-    if (storedTheme === 'light' || storedTheme === 'dark') {
-      return storedTheme;
-    }
-    return prefersDark.matches ? 'dark' : 'light';
-  }
-
-  function getPreferredLanguage() {
-    const storedLanguage = localStorage.getItem(languageStorageKey);
-    if (storedLanguage && translations[storedLanguage]) {
-      return storedLanguage;
-    }
-    return 'en';
-  }
-
-  function updateThemeToggle(theme) {
-    const nextTheme = theme === 'dark' ? 'light' : 'dark';
-    themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
-    themeToggle.setAttribute('aria-label', translations[currentLanguage].theme_aria);
-    themeToggleLabel.textContent = nextTheme === 'dark'
-      ? translations[currentLanguage].theme_dark
-      : translations[currentLanguage].theme_light;
-  }
-
-  function applyLanguage(language, persist) {
-    const dictionary = translations[language];
-    if (!dictionary) {
-      return;
-    }
-
-    currentLanguage = language;
-    root.lang = language === 'zh-Hant' ? 'zh-Hant' : 'en';
-
-    document.querySelectorAll('[data-i18n]').forEach((element) => {
-      const key = element.dataset.i18n;
-      if (dictionary[key]) {
-        element.textContent = dictionary[key];
-      }
-    });
-
-    document.querySelectorAll('[data-i18n-html]').forEach((element) => {
-      const key = element.dataset.i18nHtml;
-      if (dictionary[key]) {
-        element.innerHTML = dictionary[key];
-      }
-    });
-
-    languageButtons.forEach((button) => {
-      const isActive = button.dataset.lang === language;
-      button.classList.toggle('active', isActive);
-      button.setAttribute('aria-pressed', String(isActive));
-    });
-
-    updateThemeToggle(root.getAttribute('data-theme') || getPreferredTheme());
-
-    if (persist) {
-      localStorage.setItem(languageStorageKey, language);
-    }
-  }
-
-  function applyTheme(theme, persist) {
-    root.setAttribute('data-theme', theme);
-    updateThemeToggle(theme);
-    if (persist) {
-      localStorage.setItem(themeStorageKey, theme);
-    }
-  }
-
-  function showTab(tabId, button) {
-    document.querySelectorAll('.tab-pane').forEach((pane) => {
-      const isActive = pane.id === tabId;
-      pane.classList.toggle('active', isActive);
-      pane.hidden = !isActive;
-    });
-
-    document.querySelectorAll('.tab-btn').forEach((tab) => {
-      const isActive = tab === button;
-      tab.classList.toggle('active', isActive);
-      tab.setAttribute('aria-selected', String(isActive));
-      tab.tabIndex = isActive ? 0 : -1;
-    });
-  }
-
-  function openExperienceProject(event, projectId) {
-    event.preventDefault();
-    const experienceButton = document.getElementById('tab-experience');
-    showTab('experience', experienceButton);
-    requestAnimationFrame(() => {
-      const target = document.getElementById(projectId);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-  }
-
-  applyLanguage(getPreferredLanguage(), false);
-  applyTheme(getPreferredTheme(), false);
-  renderPhotographyGallery();
-
-  languageButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      applyLanguage(button.dataset.lang, true);
-    });
-  });
-
-  themeToggle.addEventListener('click', () => {
-    const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    applyTheme(nextTheme, true);
-  });
-
-  prefersDark.addEventListener('change', (event) => {
-    if (!localStorage.getItem(themeStorageKey)) {
-      applyTheme(event.matches ? 'dark' : 'light', false);
-    }
-  });
-
-  document.querySelectorAll('.tab-pane').forEach((pane) => {
-    pane.hidden = !pane.classList.contains('active');
-  });
-
-  const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
-  tabButtons.forEach((button) => {
-    button.tabIndex = button.classList.contains('active') ? 0 : -1;
-    button.addEventListener('keydown', (event) => {
-      const currentIndex = tabButtons.indexOf(event.currentTarget);
-
-      if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        const nextButton = tabButtons[(currentIndex + 1) % tabButtons.length];
-        nextButton.focus();
-        showTab(nextButton.getAttribute('aria-controls'), nextButton);
-      }
-
-      if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        const prevButton = tabButtons[(currentIndex - 1 + tabButtons.length) % tabButtons.length];
-        prevButton.focus();
-        showTab(prevButton.getAttribute('aria-controls'), prevButton);
-      }
-
-      if (event.key === 'Home') {
-        event.preventDefault();
-        tabButtons[0].focus();
-        showTab(tabButtons[0].getAttribute('aria-controls'), tabButtons[0]);
-      }
-
-      if (event.key === 'End') {
-        event.preventDefault();
-        const lastButton = tabButtons[tabButtons.length - 1];
-        lastButton.focus();
-        showTab(lastButton.getAttribute('aria-controls'), lastButton);
-      }
-    });
-  });
-</script>
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer" data-i18n-attr="aria-label:lightbox_label">
+  <div class="lightbox-stage">
+    <img class="lightbox-img" alt="">
+  </div>
+  <p class="lightbox-caption"><span class="lightbox-place"></span><span class="lightbox-count"></span></p>
+  <button type="button" class="lightbox-btn lightbox-close" aria-label="Close" data-i18n-attr="aria-label:lightbox_close;title:lightbox_close" title="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
+  <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous photo" data-i18n-attr="aria-label:lightbox_prev;title:lightbox_prev" title="Previous photo">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button type="button" class="lightbox-btn lightbox-next" aria-label="Next photo" data-i18n-attr="aria-label:lightbox_next;title:lightbox_next" title="Next photo">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</dialog>
 </body>
 </html>
